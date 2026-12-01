@@ -193,7 +193,7 @@ export default function FloatingCTA() {
         className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-full font-mono text-[13px] text-[var(--text-primary)]"
       >
         <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-          {!reducedMotion && <span className="cta-dot-pulse" />}
+          <span className="cta-dot-pulse" />
           <span className="relative h-2.5 w-2.5 rounded-full bg-[var(--gold)]" />
         </span>
         <span className="cta-label" aria-hidden="true">

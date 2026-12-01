@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
 import { FaChevronDown, FaDownload } from "react-icons/fa";
 import { scrollToHash } from "@/lib/scroll";
+import useReducedMotionAfterHydration from "@/lib/useReducedMotionAfterHydration";
 import { CV_FILENAME, CV_URL } from "@/lib/contact";
 import {
   SiReact,
@@ -108,9 +108,7 @@ const TechMarquee = ({ reducedMotion }: { reducedMotion: boolean }) => {
 };
 
 export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
-  const reducedMotion = Boolean(prefersReducedMotion);
+  const reducedMotion = useReducedMotionAfterHydration();
 
   return (
     <section
