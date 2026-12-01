@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { Project } from "./data/projectData";
-import { CodeArray, CodePunct, CodeWindow, HostPill } from "./CodeWindow";
+import { CodeWindow, HostPill } from "./CodeWindow";
 import ScrambleText from "./ScrambleText";
 
 type ProjectCardProps = {
@@ -20,9 +20,9 @@ export default function ProjectCard({ project, eager = false }: ProjectCardProps
     <CodeWindow
       title={<HostPill url={project.liveUrl} />}
       className="project-card flex h-full flex-col"
-      bodyClassName="flex flex-1 flex-col"
+      bodyClassName="flex flex-1 flex-col gap-2"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ink-900)]">
+      <div className="project-card-media relative aspect-[16/10] overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ink-900)]">
         <Image
           src={project.image}
           alt={`${project.title} project screenshot`}
@@ -33,34 +33,29 @@ export default function ProjectCard({ project, eager = false }: ProjectCardProps
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-2">
-        <span className="text-[var(--gold)]">{"//"}</span>
-        <span className="text-[var(--text-muted)]">
-          {project.category}
-          {project.featured ? " · featured" : ""}
-        </span>
-      </div>
-
-      <h2 className="font-display mt-2 text-2xl leading-none text-[var(--text-primary)]">
+      <h2 className="font-display text-[clamp(18px,1.3vw,22px)] leading-none text-[var(--text-primary)]">
         {project.title}
       </h2>
-      <p className="body-copy mt-2 line-clamp-3 font-sans">
+      <p className="line-clamp-2 font-sans text-[13px] leading-[1.45] text-[var(--text-muted)]">
         {project.description}
       </p>
 
-      <div className="mt-2">
-        <span className="text-[var(--gold)]">stack</span>
-        <CodePunct>: </CodePunct>
-        <CodeArray items={project.tags} />
-      </div>
+      <ul aria-label="Tech stack" className="flex flex-wrap gap-[5px]">
+        {project.tags.map((tag) => (
+          <li key={tag} className="project-chip">
+            {tag}
+          </li>
+        ))}
+      </ul>
 
-      <div className="mt-auto flex flex-wrap gap-3 pt-4 font-sans">
+      {/* pt-0.5 tops the 8px body gap up to 10px. */}
+      <div className="mt-auto flex flex-wrap gap-3 pt-0.5 font-sans">
         {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring btn-primary"
+            className="focus-ring hit-target btn-primary"
           >
             <ScrambleText text="Live" />
             <span className="sr-only"> {project.title} (opens in a new tab)</span>
@@ -71,7 +66,7 @@ export default function ProjectCard({ project, eager = false }: ProjectCardProps
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring btn-secondary"
+            className="focus-ring hit-target btn-secondary"
           >
             <ScrambleText text="Code" />
             <span className="sr-only"> {project.title} (opens in a new tab)</span>

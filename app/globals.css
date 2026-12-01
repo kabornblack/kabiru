@@ -1157,12 +1157,49 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
-/* Four-up cards are narrowest just above lg; tighter sides keep Live and
-   Code on one row. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .project-card :is(.btn-primary, .btn-secondary) {
-    padding-inline: 14px;
-  }
+/* Compact card chrome. The body keeps --card-pad at the sides so the
+   screenshot's size is unaffected; the other rows reach out to a tighter
+   inset. */
+.project-card .code-window-bar {
+  padding-block: 8px;
+}
+
+.project-card .code-window-bar > :last-child {
+  font-size: 11px;
+}
+
+.project-card .code-window-body {
+  --project-pad: 12px;
+  padding-block: var(--project-pad);
+}
+
+.project-card .code-window-body > :not(.project-card-media) {
+  margin-inline: calc(var(--project-pad) - var(--card-pad));
+}
+
+/* Tech stack: every item shown, wrapping onto as many rows as it needs. */
+.project-chip {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 7px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--cream-70);
+  transition: border-color var(--duration) var(--ease-premium);
+}
+
+.project-card:hover .project-chip,
+.project-card:has(:focus-visible) .project-chip {
+  border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
+}
+
+/* Short buttons; .hit-target keeps a 44px tap area. The narrow sides also
+   keep Live and Code on one row in the four-up layout. */
+.project-card :is(.btn-primary, .btn-secondary) {
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
 }
 
 /* ==========================================================================
