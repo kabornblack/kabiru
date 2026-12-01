@@ -4,18 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { motion } from "framer-motion";
+import { FaGithub } from "react-icons/fa";
 import { getFeaturedProjects, projects, type Project } from "./data/projectData";
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
-import {
-  CodeArray,
-  CodePunct,
-  CodeWindow,
-  HostPill,
-  useReveal,
-} from "./CodeWindow";
-import ScrambleText from "./ScrambleText";
+import { CodeWindow, HostPill, useReveal } from "./CodeWindow";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 const SHOWCASE_COUNT = 4;
@@ -32,6 +26,27 @@ const showcaseProjects = (): Project[] => {
 const ROW_OFFSET = 61;
 const ROW_HEIGHT = 30;
 const ROW_STEP = ROW_HEIGHT + 8;
+
+/** Same type scale and clamp as the /portfolio cards. */
+function Details({ project }: { project: Project }) {
+  return (
+    <>
+      <h3 className="font-display text-[clamp(18px,1.3vw,22px)] leading-none text-[var(--text-primary)]">
+        {project.title}
+      </h3>
+      <p className="line-clamp-2 font-sans text-[13px] leading-[1.45] text-[var(--text-muted)]">
+        {project.description}
+      </p>
+      <ul aria-label="Tech stack" className="flex flex-wrap gap-[5px]">
+        {project.tags.map((tag) => (
+          <li key={tag} className="project-chip">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 export default function HomePortfolioShowcase() {
   const items = showcaseProjects();
@@ -79,16 +94,21 @@ export default function HomePortfolioShowcase() {
 
           <StackedConnector />
 
-          <div className="grid grid-cols-1 lg:mt-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-x-[var(--gap)]">
-            <motion.div className="code-window-stage relative" {...reveal(0.1)}>
-              {/* Headline → explorer */}
+          {/* lg: list and details in the left panel, preview on the right.
+              Below lg the order is list, preview, details. */}
+          <div className="grid grid-cols-1 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
+            <motion.div
+              className="code-window-stage relative lg:col-start-1 lg:row-start-1"
+              {...reveal(0.1)}
+            >
+              {/* Headline → panel */}
               <Connector
                 variant="vertical"
                 length={32}
                 className="absolute bottom-full left-8"
               />
 
-              {/* Explorer → window, follows the active row. Starts a few px
+              {/* Panel → preview, follows the active row. Starts a few px
                   inside the box and overshoots the gap because both tilts pull
                   the facing edges inward. */}
               <Connector
@@ -113,15 +133,64 @@ export default function HomePortfolioShowcase() {
                   orientation={vertical ? "vertical" : "horizontal"}
                   className="lg:flex-col lg:items-start"
                 />
+
+                {/* The selected project, under a hairline. All four share one
+                    grid cell, so the panel is as tall as the longest and never
+                    jumps between projects. */}
+                <div className="mt-3 hidden border-t border-[var(--line)] pt-3 lg:block">
+                  <div className="code-panes">
+                    {items.map((project, index) => (
+                      <div
+                        key={project.title}
+                        data-active={index === activeIndex}
+                        aria-hidden={index !== activeIndex}
+                        className="code-pane flex flex-col gap-2"
+                      >
+                        <Details project={project} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </CodeWindow>
             </motion.div>
 
             <StackedConnector stagger={1} />
 
-            <motion.div className="code-window-stage relative" {...reveal(0.2)}>
+            <motion.div
+              className="code-window-stage relative lg:col-start-2 lg:row-span-2 lg:row-start-1"
+              {...reveal(0.2)}
+            >
               <CodeWindow
-                title={<HostPill url={active.liveUrl} />}
-                className="code-window--tilted projects-window--main"
+                title={
+                  <>
+                    {/* The card link: the address is the real link and its
+                        ::after covers the whole window (.project-link). */}
+                    <a
+                      href={active.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link flex min-w-0"
+                    >
+                      <HostPill url={active.liveUrl} />
+                      <span className="sr-only">
+                        {" "}
+                        {active.title} live site (opens in a new tab)
+                      </span>
+                    </a>
+                    {active.githubUrl && (
+                      <a
+                        href={active.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${active.title} source on GitHub (opens in a new tab)`}
+                        className="project-source focus-ring hit-target"
+                      >
+                        <FaGithub className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                  </>
+                }
+                className="code-window--tilted projects-window--main showcase-preview"
               >
                 <div className="code-panes">
                   {items.map((project, index) => {
@@ -137,62 +206,34 @@ export default function HomePortfolioShowcase() {
                         aria-hidden={!isActive}
                         className="code-pane"
                       >
-                        <div className="relative aspect-video overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ink-900)]">
+                        <div className="relative aspect-[16/10] max-h-[420px] w-full overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ink-900)]">
                           <Image
                             src={project.image}
                             alt={`${project.title} screenshot`}
                             fill
                             loading={index === 0 ? "eager" : "lazy"}
-                            sizes="(min-width: 1280px) 704px, (min-width: 1024px) 58vw, (min-width: 768px) calc(100vw - 120px), calc(100vw - 80px)"
+                            sizes="(min-width: 1280px) 820px, (min-width: 1024px) calc(100vw - 420px), (min-width: 768px) calc(100vw - 120px), calc(100vw - 80px)"
                             className="object-cover object-top"
                           />
+                          <span aria-hidden="true" className="project-arrow">
+                            <svg
+                              viewBox="0 0 12 12"
+                              width="12"
+                              height="12"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
+                            </svg>
+                          </span>
                         </div>
 
-                        <h3 className="font-display mt-4 text-2xl leading-none text-[var(--text-primary)] md:text-3xl">
-                          {project.title}
-                        </h3>
-                        <p
-                          data-description
-                          className="mt-2 line-clamp-3 font-sans text-sm leading-relaxed text-[var(--text-muted)] md:text-base"
-                        >
-                          {project.description}
-                        </p>
-
-                        <div className="mt-4">
-                          <span className="text-[var(--gold)]">stack</span>
-                          <CodePunct>: </CodePunct>
-                          <CodeArray items={project.tags} />
-                        </div>
-
-                        <div className="mt-4 flex flex-wrap gap-3 font-sans">
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="focus-ring btn-primary"
-                            >
-                              <ScrambleText text="Live" />
-                              <span className="sr-only">
-                                {" "}
-                                {project.title} (opens in a new tab)
-                              </span>
-                            </a>
-                          )}
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="focus-ring btn-secondary"
-                            >
-                              <ScrambleText text="Code" />
-                              <span className="sr-only">
-                                {" "}
-                                {project.title} (opens in a new tab)
-                              </span>
-                            </a>
-                          )}
+                        {/* Below lg the details sit under the preview. */}
+                        <div className="mt-3 flex flex-col gap-2 lg:hidden">
+                          <Details project={project} />
                         </div>
                       </div>
                     );
@@ -200,13 +241,32 @@ export default function HomePortfolioShowcase() {
                 </div>
               </CodeWindow>
             </motion.div>
-          </div>
 
-          <motion.div className="mt-12 flex justify-center" {...reveal(0)}>
-            <Link href="/portfolio" className="focus-ring btn-secondary">
-              <ScrambleText text="View all projects" />
-            </Link>
-          </motion.div>
+            <motion.div
+              className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-4 lg:self-start"
+              {...reveal(0.3)}
+            >
+              <Link
+                href="/portfolio"
+                className="focus-ring hit-target inline-flex items-center gap-1.5 font-mono text-[13px] text-[var(--cream-70)] transition-colors duration-200 hover:text-[var(--gold-400)]"
+              >
+                View all {projects.length} projects
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 12 12"
+                  width="11"
+                  height="11"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
+                </svg>
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </Container>
     </section>
