@@ -304,6 +304,19 @@ main[tabindex="-1"]:focus {
   animation: hero-enter 360ms var(--ease-premium) both;
 }
 
+/* Slides up without fading, for the text that can be the page's LCP: it is
+   painted at full opacity from the first frame, so LCP is not held back by
+   the entrance. --slide-y and --slide-ms tune it per use. */
+@keyframes slide-in {
+  from {
+    transform: translateY(var(--slide-y, 12px));
+  }
+}
+
+.slide-in {
+  animation: slide-in var(--slide-ms, 360ms) var(--ease-premium) both;
+}
+
 /* Peaks at 55% of the page background in the middle and fades to nothing
    at the edges, so the grid stays visible around the text. */
 .hero-dim {
@@ -629,6 +642,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
+  .slide-in,
   .hero-marquee-track,
   .hero-cue-icon {
     animation: none;
@@ -697,20 +711,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .cta-dot-pulse {
     animation: none;
     opacity: 0;
-  }
-}
-
-/* Trailing-edge fade hint on the Skills category tablist — only relevant
-   below md, where the tabs actually overflow and need to scroll. */
-.tablist-fade {
-  -webkit-mask-image: linear-gradient(to right, var(--mask-solid) 0%, var(--mask-solid) 88%, transparent 100%);
-  mask-image: linear-gradient(to right, var(--mask-solid) 0%, var(--mask-solid) 88%, transparent 100%);
-}
-
-@media (min-width: 768px) {
-  .tablist-fade {
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }
 
@@ -916,9 +916,46 @@ html[data-stack-open] .photo-stack .ps-sliver {
   transform: translate(-50%, -50%);
 }
 
-/* File-style tabs sit inside a scroll container, so keep the focus ring inside the tab. */
-.code-tab:focus-visible {
-  outline-offset: -2px;
+/* Tab chips (components/ChipTabs.tsx): the stack chips' mono face and 2px
+   corner, sized up because they are buttons. */
+.chip-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-tab {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 6px 12px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--cream-70);
+  transition:
+    background-color var(--duration-fast) var(--ease-premium),
+    border-color var(--duration-fast) var(--ease-premium),
+    color var(--duration-fast) var(--ease-premium);
+}
+
+.chip-tab:hover {
+  border-color: color-mix(in srgb, var(--gold-400) 50%, transparent);
+  background: var(--ink-600);
+  color: var(--cream-100);
+}
+
+.chip-tab[aria-selected="true"] {
+  border-color: var(--rust-400);
+  background: var(--rust-500);
+  color: var(--cream-100);
+}
+
+/* Chips in a window title bar take its full width and wrap there. */
+.code-window-bar > .chip-tabs {
+  min-width: 0;
+  flex: 1;
 }
 
 /* Stacked panes share one grid cell, so the window always fits the tallest
@@ -1036,11 +1073,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   transition: background-color 200ms var(--ease-premium);
 }
 
-.design-tab-active {
-  color: var(--palette-primary);
-  box-shadow: inset 0 -2px 0 var(--palette-primary);
-}
-
 .design-preview-card {
   background: var(--palette-surface);
   color: var(--palette-text);
@@ -1068,7 +1100,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   color: var(--palette-primary);
 }
 
-.design-tab-active,
 .design-preview-card,
 .design-preview-badge,
 .design-preview-primary,
@@ -1110,14 +1141,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
-/* File tabs can overflow the panel at any width, so keep the fade hint on desktop too. */
-@media (min-width: 768px) {
-  .tablist-fade.code-tabs {
-    -webkit-mask-image: linear-gradient(to right, var(--mask-solid) 0%, var(--mask-solid) 88%, transparent 100%);
-    mask-image: linear-gradient(to right, var(--mask-solid) 0%, var(--mask-solid) 88%, transparent 100%);
-  }
-}
-
 /* Contact form: visible field outlines are a deliberate exception to the
    no-borders cleanup. 16px text stops iOS zooming into focused inputs. */
 .contact-field {
@@ -1133,28 +1156,294 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* The submit button is now the standard rust .btn-primary. */
 
-/* /portfolio project cards: flat windows that lift on hover or keyboard
-   focus; the edge brightens to gold and the surface steps up to ink-600
-   (replaces the old blur glow). */
+/* /portfolio project cards. Mouse and trackpad get a pointer-tracked tilt
+   (components/useCardTilt.ts) with a lift, light and "View project" pill.
+   Touch keeps the flat lift. */
 .project-card {
+  position: relative;
   transition:
     transform var(--duration) var(--ease-premium),
     border-color var(--duration) var(--ease-premium),
     background-color var(--duration) var(--ease-premium);
 }
 
-.project-card:hover,
-.project-card:has(:focus-visible) {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 75%, transparent);
-  background-color: var(--ink-600);
+/* Positioned at all times, so hover only has to change z-index. */
+.project-slot,
+.project-tilt {
+  position: relative;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.project-light,
+.project-view-pill {
+  display: none;
+}
+
+/* The card is one link: the title's ::after stretches over the whole card
+   (the accessible "card link" pattern), so nothing is nested in an anchor.
+   The focus ring is drawn on that overlay, around the card. */
+.project-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-link:focus-visible {
+  outline: none;
+}
+
+.project-link:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+/* Source link in the window bar: above the overlay, 44px tap area through
+   .hit-target. Absent (and leaving no gap) for projects without a repo. */
+.project-source {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--cream-70);
+  transition: color var(--duration-fast) var(--ease-premium);
+}
+
+.project-source:hover {
+  color: var(--gold-400);
+}
+
+/* Shown on every device so the card reads as a link without hovering. */
+.project-arrow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  height: 22px;
+  width: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink-900) 72%, transparent);
+  color: var(--cream-100);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-premium);
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
   .project-card:hover,
   .project-card:has(:focus-visible) {
-    transform: none;
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--gold) 75%, transparent);
+    background-color: var(--ink-600);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover,
+    .project-card:has(:focus-visible) {
+      transform: none;
+    }
+  }
+}
+
+/* Every fine-pointer visitor: warm edges and the pill fade. */
+@media (hover: hover) and (pointer: fine) {
+  /* The hovered card rises above its neighbours. */
+  .project-slot:is(:hover, :focus-within) {
+    z-index: 2;
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card {
+    border-color: color-mix(in srgb, var(--gold-400) 35%, transparent);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-chip {
+    border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-arrow {
+    opacity: 1;
+  }
+
+  .project-view-pill {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    pointer-events: none;
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--rust-500);
+    padding: 0 12px;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cream-100);
+    opacity: 0;
+    transition:
+      opacity 220ms var(--ease-premium),
+      transform 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-view-pill {
+    opacity: 1;
+  }
+}
+
+/* Motion: lift, tilt, shadow, screenshot zoom and light. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-cell {
+    perspective: 900px;
+  }
+
+  /* Same function list at rest and on hover, so each part interpolates. */
+  .project-tilt {
+    transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
+    transition: transform 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-tilt {
+    transform: translateY(-6px) scale(1.015) rotateX(var(--card-rx, 0deg))
+      rotateY(var(--card-ry, 0deg));
+  }
+
+  /* Set once the enter transition has finished. */
+  .project-tilt[data-tracking] {
+    transition: none;
+  }
+
+  /* The shadow is painted once and only its opacity animates. */
+  .project-tilt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    box-shadow: 0 22px 44px -6px rgb(10 6 2 / 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-tilt::before {
+    opacity: 1;
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card {
+    background-color: var(--ink-600);
+  }
+
+  .project-card-media img {
+    transition: transform 320ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card-media img {
+    transform: scale(1.04);
+  }
+
+  .project-light {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    background: color-mix(in srgb, var(--gold-400) 22%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-premium);
+  }
+
+  .project-cell:hover .project-light {
+    opacity: 1;
+  }
+
+  .project-view-pill {
+    transform: translateY(6px);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-view-pill {
+    transform: translateY(0);
+  }
+}
+
+/* The pill still fades; this outranks the site-wide near-zero duration. */
+@media (prefers-reduced-motion: reduce) {
+  .project-view-pill {
+    transition-property: opacity;
+    transition-duration: 220ms !important;
+  }
+}
+
+/* First row of cards: shown at once (the reveal skips them), per breakpoint:
+   one card on phones, two from md, four from lg. */
+.card-now {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (min-width: 768px) {
+  .card-now-md {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-now-lg {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Compact card chrome. The body keeps --card-pad at the sides so the
+   screenshot's size is unaffected; the other rows reach out to a tighter
+   inset. */
+.project-card .code-window-bar {
+  padding-block: 8px;
+}
+
+.project-card .host-pill {
+  font-size: 11px;
+}
+
+.project-card .code-window-body {
+  --project-pad: 12px;
+  padding-block: var(--project-pad);
+}
+
+.project-card .code-window-body > :not(.project-card-media) {
+  margin-inline: calc(var(--project-pad) - var(--card-pad));
+}
+
+/* Tech stack: every item shown, wrapping onto as many rows as it needs. */
+.project-chip {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 7px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--cream-70);
+  transition: border-color var(--duration) var(--ease-premium);
+}
+
+.project-card:hover .project-chip,
+.project-card:has(:focus-visible) .project-chip {
+  border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
 }
 
 /* ==========================================================================

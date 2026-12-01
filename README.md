@@ -306,7 +306,7 @@ Build output is generated with:
 npm run build
 ```
 
-Configure the same five variables in the host environment (Vercel → Settings → Environment Variables) so the forms and the visit ping work after deploy. Canonical URLs, the sitemap and social images use `https://www.kabiru.dev`.
+Configure the same five variables in the host environment (Vercel → Settings → Environment Variables) so the forms and the visit ping work after deploy. Canonical URLs, the sitemap and social images use `https://kabiru.dev`.
 
 ---
 

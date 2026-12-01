@@ -116,7 +116,7 @@ export default function About() {
           <div className="lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
-                title="profile.json"
+                title="Profile"
                 className="code-window--tilted about-window--primary"
               >
                 <CodePunct>{"{"}</CodePunct>
@@ -146,7 +146,7 @@ export default function About() {
               />
 
               <CodeWindow
-                title="philosophy.ts"
+                title="How I Work"
                 className="code-window--tilted about-window--secondary"
               >
                 <div className="space-y-3">

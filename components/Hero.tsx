@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
 import { FaChevronDown, FaDownload } from "react-icons/fa";
 import { scrollToHash } from "@/lib/scroll";
+import useReducedMotionAfterHydration from "@/lib/useReducedMotionAfterHydration";
 import { CV_FILENAME, CV_URL } from "@/lib/contact";
 import {
   SiReact,
@@ -108,9 +108,7 @@ const TechMarquee = ({ reducedMotion }: { reducedMotion: boolean }) => {
 };
 
 export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
-  const reducedMotion = Boolean(prefersReducedMotion);
+  const reducedMotion = useReducedMotionAfterHydration();
 
   return (
     <section
@@ -154,7 +152,7 @@ export function Hero() {
           <HeroPhotoStack />
 
           <p
-            className="hero-enter mx-auto max-w-2xl text-base leading-snug font-medium text-[var(--text-primary)] md:text-xl md:leading-snug"
+            className="slide-in mx-auto max-w-2xl text-base leading-snug font-medium text-[var(--text-primary)] md:text-xl md:leading-snug"
             style={{ animationDelay: "140ms" }}
           >
             Frontend-focused Full-Stack Product Engineer. I design and ship
@@ -163,7 +161,7 @@ export function Hero() {
           </p>
 
           <p
-            className="hero-enter mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] md:text-[0.95rem]"
+            className="slide-in mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] md:text-[0.95rem]"
             style={{ animationDelay: "210ms" }}
           >
             Specializing in TypeScript, React, Next.js, Node.js, Python,

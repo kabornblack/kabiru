@@ -43,7 +43,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/predmakit",
     liveUrl: "https://predmakit.com",
     tags: ["Fastify", "Node.js", "Vite", "Supabase", "TypeScript"],
-    image: "/predmakit.png",
+    image: "/predmakit.webp",
     featured: true,
   },
   {
@@ -54,19 +54,19 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/swapify-public-repo",
     liveUrl: "https://www.swapify.ee",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: "/swapify.png",
+    image: "/swapify.webp",
     featured: true,
   },
-  // {
-  //   category: "Social & Community",
-  //   title: "Global Update",
-  //   description:
-  //     "A Next.js and TypeScript interface for browsing global information in a clean, structured layout focused on readability and fast navigation.",
-  //   githubUrl: "https://github.com/kabornblack/hello-world",
-  //   liveUrl: "https://global-update-nine.vercel.app/",
-  //   tags: ["Next.js", "React", "TypeScript"],
-  //   image: "/global.png",
-  // },
+  {
+    category: "Gaming",
+    title: "Smart Odds",
+    description:
+      "Bookmakers list thousands of fixtures with no way to question them. Smart Odds joins live prices from 25 bookmakers across 45 competitions to league tables, form and head-to-head records. Context, never predictions.",
+    liveUrl: "https://smart-odds-iota.vercel.app",
+    tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Neon", "Vercel"],
+    image: "/smartodds.png",
+    featured: true,
+  },
   {
     category: "AI & Productivity",
     title: "AI Agent Builder",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
       "A small-business website taken from design through production with a responsive Next.js frontend.",
     liveUrl: "https://grey-geese.vercel.app/",
     tags: ["Next.js", "React", "TypeScript"],
-    image: "/image.png",
+    image: "/image.webp",
   },
   {
     category: "Social & Community",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/C-U-Language-School",
     liveUrl: "https://www.cuilschool.ee/",
     tags: ["Next.js", "React", "TypeScript"],
-    image: "/cuschool.png",
+    image: "/cuschool.webp",
   },
   {
     category: "Social & Community",
@@ -110,7 +110,12 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((project) => project.featured);
 
-export const FEATURED_ORDER = ["Stay Loyal", "PredMakit", "Swapify"] as const;
+export const FEATURED_ORDER = [
+  "Stay Loyal",
+  "PredMakit",
+  "Swapify",
+  "Smart Odds",
+] as const;
 
 export function getFeaturedProjects(): Project[] {
   return FEATURED_ORDER.map((title) =>

@@ -47,7 +47,7 @@ function ContactForm() {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const { formRef, loading, handleSubmit } = useEmailForm({
+  const { formRef, loading, handleSubmit, preload } = useEmailForm({
     validate: (data) => {
       const nextErrors = validateContact(data, FIELD_ORDER);
       setErrors(nextErrors);
@@ -101,6 +101,7 @@ function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
+      onFocus={preload}
       aria-busy={loading}
       className="flex w-full flex-1 flex-col space-y-4 text-left font-sans text-sm"
       noValidate

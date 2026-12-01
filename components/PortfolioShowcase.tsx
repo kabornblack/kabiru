@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { motion } from "framer-motion";
 import { getFeaturedProjects, projects, type Project } from "./data/projectData";
 import SectionHeading from "./SectionHeading";
@@ -16,6 +16,7 @@ import {
   useReveal,
 } from "./CodeWindow";
 import ScrambleText from "./ScrambleText";
+import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 const SHOWCASE_COUNT = 4;
 
@@ -26,20 +27,17 @@ const showcaseProjects = (): Project[] => {
   return [...featured, ...rest].slice(0, SHOWCASE_COUNT);
 };
 
-const fileNameOf = (project: Project) =>
-  `${project.title.toLowerCase().replace(/[^a-z0-9]/g, "")}.tsx`;
-
-/* Explorer row geometry (lg), used to point the connector at the active row:
-   title bar ≈ 41px + body padding 20px, then 40px rows. */
+/* Explorer geometry (lg), used to point the connector at the active chip:
+   title bar ≈ 41px + body padding 20px, then 30px chips with 8px gaps. */
 const ROW_OFFSET = 61;
-const ROW_HEIGHT = 40;
+const ROW_HEIGHT = 30;
+const ROW_STEP = ROW_HEIGHT + 8;
 
 export default function HomePortfolioShowcase() {
   const items = showcaseProjects();
   const [activeIndex, setActiveIndex] = useState(0);
   const [vertical, setVertical] = useState(false);
   const tablistId = useId();
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reveal = useReveal();
   const active = items[activeIndex];
 
@@ -51,30 +49,6 @@ export default function HomePortfolioShowcase() {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-
-  const selectIndex = (index: number, focus = false) => {
-    setActiveIndex(index);
-    if (focus) tabRefs.current[index]?.focus();
-  };
-
-  const onTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    const last = items.length - 1;
-    let next: number | null = null;
-
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      next = activeIndex === last ? 0 : activeIndex + 1;
-    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      next = activeIndex === 0 ? last : activeIndex - 1;
-    } else if (event.key === "Home") {
-      next = 0;
-    } else if (event.key === "End") {
-      next = last;
-    }
-
-    if (next === null) return;
-    event.preventDefault();
-    selectIndex(next, true);
-  };
 
   return (
     <section
@@ -122,49 +96,23 @@ export default function HomePortfolioShowcase() {
                 length={72}
                 stagger={1}
                 className="absolute left-[calc(100%-4px)] -translate-y-1/2 transition-[top] duration-150"
-                style={{ top: ROW_OFFSET + activeIndex * ROW_HEIGHT + ROW_HEIGHT / 2 }}
+                style={{ top: ROW_OFFSET + activeIndex * ROW_STEP + ROW_HEIGHT / 2 }}
               />
 
               <CodeWindow
-                title="projects/"
+                dots={false}
+                title="Projects"
                 className="code-window--tilted projects-window--explorer"
               >
-                <div
-                  role="tablist"
-                  aria-label="Featured projects"
-                  aria-orientation={vertical ? "vertical" : "horizontal"}
-                  className="tablist-fade -mx-1 -my-0.5 flex gap-1 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
-                >
-                  {items.map((project, index) => {
-                    const isActive = index === activeIndex;
-
-                    return (
-                      <button
-                        key={project.title}
-                        ref={(node) => {
-                          tabRefs.current[index] = node;
-                        }}
-                        id={`${tablistId}-tab-${index}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-controls={`${tablistId}-panel-${index}`}
-                        tabIndex={isActive ? 0 : -1}
-                        onClick={() => selectIndex(index)}
-                        onKeyDown={onTabKeyDown}
-                        className={[
-                          "focus-ring code-tab hit-target flex h-10 shrink-0 cursor-pointer items-center rounded-[var(--radius-sm)] px-3 text-left font-mono text-[13px] whitespace-nowrap transition-colors duration-150",
-                          isActive
-                            ? "bg-[color-mix(in_srgb,var(--gold)_8%,transparent)] text-[var(--gold)] shadow-[inset_2px_0_0_var(--gold)]"
-                            : "text-[var(--text-muted)] hover:text-[var(--gold)]",
-                        ].join(" ")}
-                      >
-                        <span className="sr-only">{project.title}: </span>
-                        {fileNameOf(project)}
-                      </button>
-                    );
-                  })}
-                </div>
+                <ChipTabs
+                  label="Featured projects"
+                  idPrefix={tablistId}
+                  tabs={items.map((project) => project.title)}
+                  activeIndex={activeIndex}
+                  onSelect={setActiveIndex}
+                  orientation={vertical ? "vertical" : "horizontal"}
+                  className="lg:flex-col lg:items-start"
+                />
               </CodeWindow>
             </motion.div>
 
@@ -182,9 +130,9 @@ export default function HomePortfolioShowcase() {
                     return (
                       <div
                         key={project.title}
-                        id={`${tablistId}-panel-${index}`}
+                        id={chipPanelId(tablistId, index)}
                         role="tabpanel"
-                        aria-labelledby={`${tablistId}-tab-${index}`}
+                        aria-labelledby={chipTabId(tablistId, index)}
                         data-active={isActive}
                         aria-hidden={!isActive}
                         className="code-pane"

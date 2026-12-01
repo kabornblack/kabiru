@@ -7,12 +7,10 @@ import {
   CodeArray,
   CodePunct,
   CodeString,
-  CodeTabs,
   CodeWindow,
-  codeTabId,
-  codeTabPanelId,
   useReveal,
 } from "./CodeWindow";
+import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 export type SkillTier = "core" | "additional";
 
@@ -31,6 +29,8 @@ export type SkillCategoryKey =
 
 export type SkillCategory = {
   key: SkillCategoryKey;
+  /** Short name on the category chip. */
+  label: string;
   title: string;
   subtitle: string;
   description: string;
@@ -86,13 +86,10 @@ export default function SkillStackShowcase({
   );
 
   const tabs = (
-    <CodeTabs
+    <ChipTabs
       label="Skill categories"
       idPrefix={tablistId}
-      tabs={categories.map((category) => ({
-        file: `${category.key}.ts`,
-        name: category.title,
-      }))}
+      tabs={categories.map((category) => category.label)}
       activeIndex={activeIndex}
       onSelect={(index) => setActiveCategory(categories[index].key)}
     />
@@ -102,6 +99,7 @@ export default function SkillStackShowcase({
     <div className="lg:pb-6">
       <motion.div className="code-window-stage relative" {...reveal(0.1)}>
         <CodeWindow
+          dots={false}
           title={tabs}
           className="code-window--tilted skills-window--primary"
         >
@@ -113,9 +111,9 @@ export default function SkillStackShowcase({
               return (
                 <div
                   key={category.key}
-                  id={codeTabPanelId(tablistId, index)}
+                  id={chipPanelId(tablistId, index)}
                   role="tabpanel"
-                  aria-labelledby={codeTabId(tablistId, index)}
+                  aria-labelledby={chipTabId(tablistId, index)}
                   data-active={isActive}
                   aria-hidden={!isActive}
                   className="code-pane space-y-4"
@@ -154,7 +152,7 @@ export default function SkillStackShowcase({
         />
 
         <CodeWindow
-          title="summary.ts"
+          title="Focus Areas"
           className="code-window--tilted skills-window--secondary"
         >
           <div className="code-panes">

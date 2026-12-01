@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+
+/** The EmailJS client is fetched when someone focuses a form, or at the latest
+    on submit, instead of with the page. */
+const loadEmailJs = () => import("@emailjs/browser");
 
 /** Name of the hidden field bots fill in and people never see. */
 const HONEYPOT_FIELD = "company_website";
@@ -43,6 +46,12 @@ export function useEmailForm({ validate, onSending, onSuccess, onError }: EmailF
   const formRef = useRef<HTMLFormElement>(null);
   const [loading, setLoading] = useState(false);
 
+  const preload = () => {
+    loadEmailJs().catch(() => {
+      // Retried (and reported through onError) on submit.
+    });
+  };
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = formRef.current;
@@ -61,6 +70,7 @@ export function useEmailForm({ validate, onSending, onSuccess, onError }: EmailF
     onSending?.();
 
     try {
+      const { default: emailjs } = await loadEmailJs();
       await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
@@ -76,5 +86,5 @@ export function useEmailForm({ validate, onSending, onSuccess, onError }: EmailF
     }
   };
 
-  return { formRef, loading, handleSubmit };
+  return { formRef, loading, handleSubmit, preload };
 }
