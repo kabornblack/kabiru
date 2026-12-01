@@ -43,7 +43,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/predmakit",
     liveUrl: "https://predmakit.com",
     tags: ["Fastify", "Node.js", "Vite", "Supabase", "TypeScript"],
-    image: "/predmakit.png",
+    image: "/predmakit.webp",
     featured: true,
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/swapify-public-repo",
     liveUrl: "https://www.swapify.ee",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: "/swapify.png",
+    image: "/swapify.webp",
     featured: true,
   },
   {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com/kabornblack/hello-world",
   //   liveUrl: "https://global-update-nine.vercel.app/",
   //   tags: ["Next.js", "React", "TypeScript"],
-  //   image: "/global.png",
+  //   image: "/global.webp",
   // },
   {
     category: "AI & Productivity",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
       "A small-business website taken from design through production with a responsive Next.js frontend.",
     liveUrl: "https://grey-geese.vercel.app/",
     tags: ["Next.js", "React", "TypeScript"],
-    image: "/image.png",
+    image: "/image.webp",
   },
   {
     category: "Social & Community",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/kabornblack/C-U-Language-School",
     liveUrl: "https://www.cuilschool.ee/",
     tags: ["Next.js", "React", "TypeScript"],
-    image: "/cuschool.png",
+    image: "/cuschool.webp",
   },
   {
     category: "Social & Community",

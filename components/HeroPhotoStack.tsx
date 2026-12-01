@@ -7,7 +7,7 @@ import Image from "next/image";
    else needs to know. Order: [0] is the lead photo, [1] peeks out left, [2] right. */
 const PHOTOS = [
   {
-    src: "/kabiru.png",
+    src: "/kabiru.webp",
     size: 1254,
     alt: "Portrait of Kabiru Shaibu wearing a black cap and hoodie against a dark blue backdrop",
   },
