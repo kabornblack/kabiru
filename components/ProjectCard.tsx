@@ -11,9 +11,9 @@ type ProjectCardProps = {
   eager?: boolean;
 };
 
-/* Card is ~half of the 6xl container from lg up, full width below. */
+/* Four cards per row from lg up, two from md, full width below. */
 const IMAGE_SIZES =
-  "(min-width: 1280px) 470px, (min-width: 1024px) calc(50vw - 110px), calc(100vw - 96px)";
+  "(min-width: 1280px) 230px, (min-width: 1024px) calc(25vw - 80px), (min-width: 768px) calc(50vw - 110px), calc(100vw - 96px)";
 
 export default function ProjectCard({ project, eager = false }: ProjectCardProps) {
   return (

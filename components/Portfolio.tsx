@@ -115,13 +115,13 @@ export default function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reducedMotion ? 0 : 0.15 }}
-            className="project-grid mt-[var(--gap)] grid auto-rows-fr grid-cols-1 gap-[var(--gap)] lg:grid-cols-2"
+            className="project-grid mt-[var(--gap)] grid auto-rows-fr grid-cols-1 gap-[var(--gap)] md:grid-cols-2 lg:grid-cols-4"
           >
             {visible.map((project, index) => (
               <motion.div
                 key={project.title}
                 className="h-full"
-                {...reveal(0.05 * (index % 2))}
+                {...reveal(0.05 * (index % 4))}
               >
                 <ProjectCard project={project} eager={index === 0} />
               </motion.div>

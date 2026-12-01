@@ -1157,6 +1157,14 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
+/* Four-up cards are narrowest just above lg; tighter sides keep Live and
+   Code on one row. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .project-card :is(.btn-primary, .btn-secondary) {
+    padding-inline: 14px;
+  }
+}
+
 /* ==========================================================================
    LAYOUT SHELL, SECTION BANDS, TYPE, SECTION-HEADING ORNAMENT
    ========================================================================== */

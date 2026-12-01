@@ -57,6 +57,16 @@ export const projects: Project[] = [
     image: "/swapify.png",
     featured: true,
   },
+  {
+    category: "Gaming",
+    title: "Smart Odds",
+    description:
+      "Bookmakers list thousands of fixtures with no way to question them. Smart Odds joins live prices from 25 bookmakers across 45 competitions to league tables, form and head-to-head records. Context, never predictions.",
+    liveUrl: "https://smart-odds-iota.vercel.app",
+    tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Neon", "Vercel"],
+    image: "/smartodds.png",
+    featured: true,
+  },
   // {
   //   category: "Social & Community",
   //   title: "Global Update",
@@ -110,7 +120,12 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((project) => project.featured);
 
-export const FEATURED_ORDER = ["Stay Loyal", "PredMakit", "Swapify"] as const;
+export const FEATURED_ORDER = [
+  "Stay Loyal",
+  "PredMakit",
+  "Swapify",
+  "Smart Odds",
+] as const;
 
 export function getFeaturedProjects(): Project[] {
   return FEATURED_ORDER.map((title) =>
