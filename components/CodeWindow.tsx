@@ -81,7 +81,7 @@ export const CodeWindow = ({
 
 /** Browser-style address pill for a CodeWindow title bar, e.g. "stayloyal.xyz". */
 export const HostPill = ({ url }: { url: string }) => (
-  <span className="ml-2 min-w-0 truncate rounded-full bg-[var(--ink-600)] px-3 py-0.5 font-mono text-[13px] text-[var(--text-muted)]">
+  <span className="host-pill ml-2 min-w-0 truncate rounded-full bg-[var(--ink-600)] px-3 py-0.5 font-mono text-[13px] text-[var(--text-muted)]">
     {hostOf(url)}
   </span>
 );

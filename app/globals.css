@@ -1160,6 +1160,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
    (components/useCardTilt.ts) with a lift, light and "View project" pill.
    Touch keeps the flat lift. */
 .project-card {
+  position: relative;
   transition:
     transform var(--duration) var(--ease-premium),
     border-color var(--duration) var(--ease-premium),
@@ -1173,8 +1174,67 @@ html[data-stack-open] .photo-stack .ps-sliver {
 }
 
 .project-light,
-.project-view-link {
+.project-view-pill {
   display: none;
+}
+
+/* The card is one link: the title's ::after stretches over the whole card
+   (the accessible "card link" pattern), so nothing is nested in an anchor.
+   The focus ring is drawn on that overlay, around the card. */
+.project-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-link:focus-visible {
+  outline: none;
+}
+
+.project-link:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+
+/* Source link in the window bar: above the overlay, 44px tap area through
+   .hit-target. Absent (and leaving no gap) for projects without a repo. */
+.project-source {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--cream-70);
+  transition: color var(--duration-fast) var(--ease-premium);
+}
+
+.project-source:hover {
+  color: var(--gold-400);
+}
+
+/* Shown on every device so the card reads as a link without hovering. */
+.project-arrow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  height: 22px;
+  width: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink-900) 72%, transparent);
+  color: var(--cream-100);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-premium);
 }
 
 @media not all and (hover: hover) and (pointer: fine) {
@@ -1208,20 +1268,17 @@ html[data-stack-open] .photo-stack .ps-sliver {
     border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
   }
 
-  .project-view-link {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* The frame clips overflow, so the ring sits inside it. */
-  .project-view-link.focus-ring:focus-visible {
-    outline-offset: -2px;
+  .project-cell:is(:hover, :focus-within) .project-arrow {
+    opacity: 1;
   }
 
   .project-view-pill {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    pointer-events: none;
     display: inline-flex;
     min-height: 28px;
     align-items: center;
@@ -1360,7 +1417,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
   padding-block: 8px;
 }
 
-.project-card .code-window-bar > :last-child {
+.project-card .host-pill {
   font-size: 11px;
 }
 
@@ -1387,15 +1444,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
 .project-card:hover .project-chip,
 .project-card:has(:focus-visible) .project-chip {
   border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
-}
-
-/* Short buttons; .hit-target keeps a 44px tap area. The narrow sides also
-   keep Live and Code on one row in the four-up layout. */
-.project-card :is(.btn-primary, .btn-secondary) {
-  min-height: 28px;
-  padding: 0 12px;
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
 }
 
 /* ==========================================================================
