@@ -28,7 +28,7 @@ function ExitIntentForm({ onSuccess }: ExitIntentFormProps) {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const { formRef, loading, handleSubmit } = useEmailForm({
+  const { formRef, loading, handleSubmit, preload } = useEmailForm({
     validate: (data) => {
       const nextErrors = validateContact(data, REQUIRED_FIELDS);
       setErrors(nextErrors);
@@ -76,6 +76,7 @@ function ExitIntentForm({ onSuccess }: ExitIntentFormProps) {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
+      onFocus={preload}
       className="relative flex flex-col gap-3 text-left text-sm"
       noValidate
     >
