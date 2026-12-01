@@ -1133,9 +1133,9 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* The submit button is now the standard rust .btn-primary. */
 
-/* /portfolio project cards: flat windows that lift on hover or keyboard
-   focus; the edge brightens to gold and the surface steps up to ink-600
-   (replaces the old blur glow). */
+/* /portfolio project cards. Mouse and trackpad get a pointer-tracked tilt
+   (components/useCardTilt.ts) with a lift, light and "View project" pill.
+   Touch keeps the flat lift. */
 .project-card {
   transition:
     transform var(--duration) var(--ease-premium),
@@ -1143,17 +1143,169 @@ html[data-stack-open] .photo-stack .ps-sliver {
     background-color var(--duration) var(--ease-premium);
 }
 
-.project-card:hover,
-.project-card:has(:focus-visible) {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 75%, transparent);
-  background-color: var(--ink-600);
+/* Positioned at all times, so hover only has to change z-index. */
+.project-slot,
+.project-tilt {
+  position: relative;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.project-light,
+.project-view-link {
+  display: none;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
   .project-card:hover,
   .project-card:has(:focus-visible) {
-    transform: none;
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--gold) 75%, transparent);
+    background-color: var(--ink-600);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover,
+    .project-card:has(:focus-visible) {
+      transform: none;
+    }
+  }
+}
+
+/* Every fine-pointer visitor: warm edges and the pill fade. */
+@media (hover: hover) and (pointer: fine) {
+  /* The hovered card rises above its neighbours. */
+  .project-slot:is(:hover, :focus-within) {
+    z-index: 2;
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card {
+    border-color: color-mix(in srgb, var(--gold-400) 35%, transparent);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-chip {
+    border-color: color-mix(in srgb, var(--gold-400) 40%, transparent);
+  }
+
+  .project-view-link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* The frame clips overflow, so the ring sits inside it. */
+  .project-view-link.focus-ring:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .project-view-pill {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--rust-500);
+    padding: 0 12px;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cream-100);
+    opacity: 0;
+    transition:
+      opacity 220ms var(--ease-premium),
+      transform 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-view-pill {
+    opacity: 1;
+  }
+}
+
+/* Motion: lift, tilt, shadow, screenshot zoom and light. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-cell {
+    perspective: 900px;
+  }
+
+  /* Same function list at rest and on hover, so each part interpolates. */
+  .project-tilt {
+    transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
+    transition: transform 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-tilt {
+    transform: translateY(-6px) scale(1.015) rotateX(var(--card-rx, 0deg))
+      rotateY(var(--card-ry, 0deg));
+  }
+
+  /* Set once the enter transition has finished. */
+  .project-tilt[data-tracking] {
+    transition: none;
+  }
+
+  /* The shadow is painted once and only its opacity animates. */
+  .project-tilt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-md);
+    box-shadow: 0 22px 44px -6px rgb(10 6 2 / 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-tilt::before {
+    opacity: 1;
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card {
+    background-color: var(--ink-600);
+  }
+
+  .project-card-media img {
+    transition: transform 320ms var(--ease-premium);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-card-media img {
+    transform: scale(1.04);
+  }
+
+  .project-light {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    background: color-mix(in srgb, var(--gold-400) 22%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-premium);
+  }
+
+  .project-cell:hover .project-light {
+    opacity: 1;
+  }
+
+  .project-view-pill {
+    transform: translateY(6px);
+  }
+
+  .project-cell:is(:hover, :focus-within) .project-view-pill {
+    transform: translateY(0);
+  }
+}
+
+/* The pill still fades; this outranks the site-wide near-zero duration. */
+@media (prefers-reduced-motion: reduce) {
+  .project-view-pill {
+    transition-property: opacity;
+    transition-duration: 220ms !important;
   }
 }
 

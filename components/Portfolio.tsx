@@ -120,7 +120,7 @@ export default function Portfolio() {
             {visible.map((project, index) => (
               <motion.div
                 key={project.title}
-                className="h-full"
+                className="project-slot h-full"
                 {...reveal(0.05 * (index % 4))}
               >
                 <ProjectCard project={project} eager={index === 0} />
