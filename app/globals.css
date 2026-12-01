@@ -304,6 +304,19 @@ main[tabindex="-1"]:focus {
   animation: hero-enter 360ms var(--ease-premium) both;
 }
 
+/* Slides up without fading, for the text that can be the page's LCP: it is
+   painted at full opacity from the first frame, so LCP is not held back by
+   the entrance. --slide-y and --slide-ms tune it per use. */
+@keyframes slide-in {
+  from {
+    transform: translateY(var(--slide-y, 12px));
+  }
+}
+
+.slide-in {
+  animation: slide-in var(--slide-ms, 360ms) var(--ease-premium) both;
+}
+
 /* Peaks at 55% of the page background in the middle and fades to nothing
    at the edges, so the grid stays visible around the text. */
 .hero-dim {
@@ -629,6 +642,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
+  .slide-in,
   .hero-marquee-track,
   .hero-cue-icon {
     animation: none;
@@ -1315,6 +1329,27 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .project-view-pill {
     transition-property: opacity;
     transition-duration: 220ms !important;
+  }
+}
+
+/* First row of cards: shown at once (the reveal skips them), per breakpoint:
+   one card on phones, two from md, four from lg. */
+.card-now {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (min-width: 768px) {
+  .card-now-md {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-now-lg {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

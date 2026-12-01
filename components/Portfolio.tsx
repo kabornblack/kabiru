@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { projectCategories, projects } from "./data/projectData";
 import Header from "@/components/Header";
@@ -24,10 +24,16 @@ const FILTERS = [
     .map((category) => ({ name: category, category })),
 ];
 
+/** The first row of cards at each breakpoint is never hidden (see .card-now). */
+const firstRowClass = (index: number) =>
+  index === 0 ? "card-now" : index === 1 ? "card-now-md" : index < 4 ? "card-now-lg" : "";
+
 const plural = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`;
 
 export default function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
+  // The cards fade only when a filter is chosen, never on first load.
+  const [filtered, setFiltered] = useState(false);
   const tabsId = useId();
   const panelId = `${tabsId}-results`;
   const reveal = useReveal();
@@ -50,7 +56,11 @@ export default function Portfolio() {
           headingLevel="h1"
         />
         <Container className="section-body">
-          <motion.div className="max-w-2xl" {...reveal(0)}>
+          {/* Slides up, no fade: this text can be the LCP element. */}
+          <div
+            className="slide-in max-w-2xl"
+            style={{ "--slide-y": "16px", "--slide-ms": "500ms" } as CSSProperties}
+          >
             <p className="display-lede">
               <span className="block text-[var(--gold)]">Production products,</span>
               <span className="block text-[var(--text-primary)]">
@@ -64,13 +74,21 @@ export default function Portfolio() {
             <p className="mt-2 font-mono text-[13px] text-[var(--text-muted)] md:text-sm">
               {plural(projects.length)}
             </p>
-          </motion.div>
+          </div>
 
           <StackedConnector />
 
-          <motion.div
-            className="code-window-stage relative lg:mt-8"
-            {...reveal(0.1)}
+          {/* Same slide as the headline, so the filter bar is not left behind
+              the cards that now appear at once. */}
+          <div
+            className="slide-in code-window-stage relative lg:mt-8"
+            style={
+              {
+                "--slide-y": "16px",
+                "--slide-ms": "500ms",
+                animationDelay: "100ms",
+              } as CSSProperties
+            }
           >
             {/* Headline → filter bar */}
             <Connector
@@ -87,7 +105,10 @@ export default function Portfolio() {
                   idPrefix={tabsId}
                   tabs={FILTERS.map((filter) => filter.name)}
                   activeIndex={activeIndex}
-                  onSelect={setActiveIndex}
+                  onSelect={(index) => {
+                    setFiltered(true);
+                    setActiveIndex(index);
+                  }}
                   controls={panelId}
                 />
               }
@@ -97,14 +118,14 @@ export default function Portfolio() {
                 {category ? ` in ${category}` : ""}
               </p>
             </CodeWindow>
-          </motion.div>
+          </div>
 
           <motion.div
             key={activeIndex}
             id={panelId}
             role="tabpanel"
             aria-labelledby={chipTabId(tabsId, activeIndex)}
-            initial={{ opacity: 0 }}
+            initial={filtered ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             transition={{ duration: reducedMotion ? 0 : 0.15 }}
             className="project-grid mt-[var(--gap)] grid auto-rows-fr grid-cols-1 gap-[var(--gap)] md:grid-cols-2 lg:grid-cols-4"
@@ -112,7 +133,7 @@ export default function Portfolio() {
             {visible.map((project, index) => (
               <motion.div
                 key={project.title}
-                className="project-slot h-full"
+                className={`project-slot h-full ${firstRowClass(index)}`}
                 {...reveal(0.05 * (index % 4))}
               >
                 <ProjectCard project={project} eager={index === 0} />
