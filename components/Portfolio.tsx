@@ -11,25 +11,17 @@ import SectionHeading from "@/components/SectionHeading";
 import Container from "@/components/Container";
 import Connector, { StackedConnector } from "@/components/Connector";
 import SiteFooter from "@/components/SiteFooter";
-import {
-  CodeTabs,
-  CodeWindow,
-  codeTabId,
-  useReveal,
-} from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import ChipTabs, { chipTabId } from "./ChipTabs";
 import ScrambleText from "@/components/ScrambleText";
 
 /* Filters come from the categories the projects actually use, in the order
-   the data file defines them; empty categories get no tab. */
+   the data file defines them; empty categories get no chip. */
 const FILTERS = [
-  { file: "all.ts", name: "All projects", category: null },
+  { name: "All Projects", category: null },
   ...projectCategories
     .filter((category) => projects.some((p) => p.category === category))
-    .map((category) => ({
-      file: `${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ts`,
-      name: category,
-      category,
-    })),
+    .map((category) => ({ name: category, category })),
 ];
 
 const plural = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`;
@@ -88,15 +80,15 @@ export default function Portfolio() {
             />
 
             <CodeWindow
+              dots={false}
               title={
-                <CodeTabs
+                <ChipTabs
                   label="Filter projects by category"
                   idPrefix={tabsId}
-                  tabs={FILTERS}
+                  tabs={FILTERS.map((filter) => filter.name)}
                   activeIndex={activeIndex}
                   onSelect={setActiveIndex}
                   controls={panelId}
-                  tabClassName="min-h-11"
                 />
               }
             >
@@ -111,7 +103,7 @@ export default function Portfolio() {
             key={activeIndex}
             id={panelId}
             role="tabpanel"
-            aria-labelledby={codeTabId(tabsId, activeIndex)}
+            aria-labelledby={chipTabId(tabsId, activeIndex)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reducedMotion ? 0 : 0.15 }}

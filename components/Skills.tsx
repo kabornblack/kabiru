@@ -10,6 +10,7 @@ import { useReveal } from "./CodeWindow";
 const skillCategories: SkillCategory[] = [
   {
     key: "frontend",
+    label: "Frontend",
     title: "Frontend",
     subtitle: "Accessible interfaces and product-quality UX",
     description:
@@ -100,6 +101,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "backend",
+    label: "Backend",
     title: "Backend",
     subtitle: "Secure APIs and product business logic",
     description:
@@ -180,6 +182,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "database",
+    label: "Database",
     title: "Database & Cloud",
     subtitle: "Data modelling, deployment and cloud services",
     description:
@@ -235,6 +238,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "ai",
+    label: "AI",
     title: "AI & Automation",
     subtitle: "AI-assisted engineering and workflow automation",
     description:
@@ -289,6 +293,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "web3",
+    label: "Web3",
     title: "Web3",
     subtitle: "Solana products and wallet-secured experiences",
     description:
@@ -353,6 +358,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "tools",
+    label: "Tools",
     title: "Tools & Workflow",
     subtitle: "Delivery, collaboration and engineering quality",
     description:

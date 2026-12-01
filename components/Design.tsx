@@ -1,11 +1,12 @@
 "use client";
 
-import { CSSProperties, useId, useRef, useState } from "react";
+import { CSSProperties, useId, useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
 import { CodePunct, CodeWindow, useReveal } from "./CodeWindow";
+import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 type Palette = {
   name: string;
@@ -21,7 +22,7 @@ type Palette = {
    so every primary is light enough for dark text to pass AA on it. */
 const PALETTES: Palette[] = [
   {
-    name: "aurora",
+    name: "Aurora",
     harmony: "analogous: teal + sky + green",
     primary: "#2DD4BF",
     secondary: "#38BDF8",
@@ -30,7 +31,7 @@ const PALETTES: Palette[] = [
     text: "#E6FFFA",
   },
   {
-    name: "sunset",
+    name: "Sunset",
     harmony: "analogous: rose + orange + yellow",
     primary: "#FB7185",
     secondary: "#FB923C",
@@ -39,7 +40,7 @@ const PALETTES: Palette[] = [
     text: "#FFF1F2",
   },
   {
-    name: "ocean",
+    name: "Ocean",
     harmony: "complementary: blue + orange",
     primary: "#60A5FA",
     secondary: "#A5B4FC",
@@ -48,7 +49,7 @@ const PALETTES: Palette[] = [
     text: "#E0F2FE",
   },
   {
-    name: "ember",
+    name: "Ember",
     harmony: "triadic: orange + green + violet",
     primary: "#F97316",
     secondary: "#22C55E",
@@ -57,7 +58,7 @@ const PALETTES: Palette[] = [
     text: "#FFF7ED",
   },
   {
-    name: "mint",
+    name: "Mint",
     harmony: "split-complementary: mint + pink + coral",
     primary: "#34D399",
     secondary: "#F472B6",
@@ -182,7 +183,6 @@ const ContrastRow = ({
 export default function Design() {
   const [activeIndex, setActiveIndex] = useState(0);
   const tablistId = useId();
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reveal = useReveal();
   const active = PALETTES[activeIndex];
 
@@ -194,65 +194,14 @@ export default function Design() {
     "--palette-text": active.text,
   } as CSSProperties;
 
-  const onTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    const last = PALETTES.length - 1;
-    const next =
-      event.key === "ArrowRight"
-        ? activeIndex === last
-          ? 0
-          : activeIndex + 1
-        : event.key === "ArrowLeft"
-          ? activeIndex === 0
-            ? last
-            : activeIndex - 1
-          : event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? last
-              : null;
-
-    if (next === null) return;
-    event.preventDefault();
-    setActiveIndex(next);
-    tabRefs.current[next]?.focus();
-  };
-
   const tabs = (
-    <div
-      role="tablist"
-      aria-label="Colour palettes"
-      className="tablist-fade code-tabs -my-1.5 ml-2 flex min-w-0 flex-1 overflow-x-auto py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {PALETTES.map((palette, index) => {
-        const isActive = index === activeIndex;
-
-        return (
-          <button
-            key={palette.name}
-            ref={(node) => {
-              tabRefs.current[index] = node;
-            }}
-            id={`${tablistId}-tab-${index}`}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            aria-controls={`${tablistId}-panel-${index}`}
-            tabIndex={isActive ? 0 : -1}
-            onClick={() => setActiveIndex(index)}
-            onKeyDown={onTabKeyDown}
-            className={[
-              "focus-ring code-tab hit-target shrink-0 cursor-pointer px-2 py-1.5 font-mono text-[13px] transition-colors duration-200",
-              isActive
-                ? "design-tab-active"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
-            ].join(" ")}
-          >
-            <span className="sr-only">{palette.name} palette: </span>
-            {palette.name}.css
-          </button>
-        );
-      })}
-    </div>
+    <ChipTabs
+      label="Colour palettes"
+      idPrefix={tablistId}
+      tabs={PALETTES.map((palette) => palette.name)}
+      activeIndex={activeIndex}
+      onSelect={setActiveIndex}
+    />
   );
 
   return (
@@ -297,6 +246,7 @@ export default function Design() {
           <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
+                dots={false}
                 title={tabs}
                 className="code-window--tilted design-window--primary"
               >
@@ -304,9 +254,9 @@ export default function Design() {
                   {PALETTES.map((palette, index) => (
                     <div
                       key={palette.name}
-                      id={`${tablistId}-panel-${index}`}
+                      id={chipPanelId(tablistId, index)}
                       role="tabpanel"
-                      aria-labelledby={`${tablistId}-tab-${index}`}
+                      aria-labelledby={chipTabId(tablistId, index)}
                       data-active={index === activeIndex}
                       aria-hidden={index !== activeIndex}
                       className="code-pane"
@@ -366,7 +316,7 @@ export default function Design() {
               />
 
               <CodeWindow
-                title="preview.tsx"
+                title="Live Preview"
                 className="code-window--tilted design-window--secondary"
               >
                 <div className="design-preview space-y-4">

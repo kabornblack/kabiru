@@ -94,7 +94,7 @@ function Contact() {
           <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
             {/* No tilt on either panel: the main one holds a form. */}
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
-              <CodeWindow title="message.ts">
+              <CodeWindow title="Send a Message">
                 <ContactForm />
               </CodeWindow>
             </motion.div>
@@ -105,14 +105,14 @@ function Contact() {
               className="code-window-stage relative lg:-mt-3 lg:-mr-8 lg:ml-auto lg:w-[86%]"
               {...reveal(0.2)}
             >
-              {/* Main panel → contact.json (elbow off the left edge) */}
+              {/* Main panel → contact details (elbow off the left edge) */}
               <Connector
                 variant="elbow-left"
                 stagger={1}
                 className="absolute top-3 right-full"
               />
 
-              <CodeWindow title="contact.json">
+              <CodeWindow title="Contact Details">
                 <CodePunct>{"{"}</CodePunct>
                 <div className="space-y-1 pl-4">
                   <div>

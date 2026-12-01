@@ -8,12 +8,10 @@ import Connector, { StackedConnector } from "./Connector";
 import {
   CodePunct,
   CodeString,
-  CodeTabs,
   CodeWindow,
-  codeTabId,
-  codeTabPanelId,
   useReveal,
 } from "./CodeWindow";
+import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 /*
  * Copy provenance: sentences marked `// NEW` were written for this redesign;
@@ -166,14 +164,12 @@ export default function AIEngineering() {
           <div className="lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
+                dots={false}
                 title={
-                  <CodeTabs
+                  <ChipTabs
                     label="Architecture decision record sections"
                     idPrefix={adrId}
-                    tabs={ADR.map((block) => ({
-                      file: `${block.label.toLowerCase()}.md`,
-                      name: block.label,
-                    }))}
+                    tabs={ADR.map((block) => block.label)}
                     activeIndex={activeAdr}
                     onSelect={setActiveAdr}
                   />
@@ -198,9 +194,9 @@ export default function AIEngineering() {
                     {ADR.map((block, index) => (
                       <div
                         key={block.label}
-                        id={codeTabPanelId(adrId, index)}
+                        id={chipPanelId(adrId, index)}
                         role="tabpanel"
-                        aria-labelledby={codeTabId(adrId, index)}
+                        aria-labelledby={chipTabId(adrId, index)}
                         data-active={index === activeAdr}
                         aria-hidden={index !== activeAdr}
                         className="code-pane"
@@ -235,7 +231,7 @@ export default function AIEngineering() {
               />
 
               <CodeWindow
-                title="boundaries.ts"
+                title="AI Boundaries"
                 className="code-window--tilted ai-window--secondary"
               >
                 <div>
