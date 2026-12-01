@@ -35,7 +35,7 @@ export const viewport: Viewport = {
  * app/opengraph-image.tsx and app/twitter-image.tsx.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.kabiru.dev"),
+  metadataBase: new URL("https://kabiru.dev"),
   alternates: {
     canonical: "/",
   },

@@ -3,6 +3,6 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: "/api/" },
-    sitemap: "https://www.kabiru.dev/sitemap.xml",
+    sitemap: "https://kabiru.dev/sitemap.xml",
   };
 }
