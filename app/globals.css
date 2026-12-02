@@ -50,11 +50,11 @@
   /* ---- Layout ---- */
   /* The eave rules take the outer width; content is derived from it so
      its edges land exactly on each wing/hairline join (the page spine). */
-  --shell-rule: 80rem; /* 1280px — the eave rules only */
+  --shell-rule: 72rem; /* 1152px — the eave rules only */
   --nav-h: 4.25rem; /* fixed Header height: its h-17 (68px); HEADER_HEIGHT in lib/scroll.ts */
   --wing-w: 56px; /* wing viewBox 0 0 56 28, drawn 1:1; 24px below 640px */
   --wing-h: 28px;
-  --shell: calc(var(--shell-rule) - 2 * var(--wing-w)); /* content: 1168px */
+  --shell: calc(var(--shell-rule) - 2 * var(--wing-w)); /* content: 1040px */
   --shell-narrow: 64rem; /* long-form prose blocks only, same axis */
   --gutter: clamp(16px, 4vw, 40px);
 
