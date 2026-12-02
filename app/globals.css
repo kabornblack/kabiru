@@ -1003,20 +1003,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   --float-delay: -5s;
 }
 
-.projects-window--explorer {
-  --tilt-y: 4deg;
-  --tilt-x: 2deg;
-  --float-duration: 11s;
-}
-
-/* Large screenshot window: smaller tilt so the image stays crisp. */
-.projects-window--main {
-  --tilt-y: -3deg;
-  --tilt-x: 2deg;
-  --float-duration: 13s;
-  --float-delay: -3s;
-}
-
 /* AI Engineering mirrors About's tilt (panels on the right). */
 .ai-window--primary {
   --tilt-y: -6deg;
@@ -1233,21 +1219,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
    carry their own padding. */
 .showcase-preview .code-window-body {
   padding: 0;
-}
-
-/* Project list (lg): every row spans the column, label on the left. */
-@media (min-width: 1024px) {
-  .projects-window--explorer .chip-tabs {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .projects-window--explorer .chip-tab {
-    width: 100%;
-    text-align: left;
-  }
 }
 
 .showcase-preview .host-pill {
@@ -1619,11 +1590,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 
   /* Decorative code mockups: capped so they never set the row height; the
-     rare overflow scrolls inside the panel. Not the home project windows,
+     rare overflow scrolls inside the panel. Not the home preview window,
      project cards or the contact form (real content). */
   @media (min-width: 1024px) {
-    .code-window--tilted:not(.projects-window--main):not(.projects-window--explorer)
-      .code-window-body {
+    .code-window--tilted:not(.showcase-preview) .code-window-body {
       max-height: var(--code-max-h);
       overflow-y: auto;
       scrollbar-width: thin;
