@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { motion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import { getFeaturedProjects, projects, type Project } from "./data/projectData";
@@ -76,27 +76,9 @@ function ViewAll() {
 export default function HomePortfolioShowcase() {
   const items = showcaseProjects();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [tickX, setTickX] = useState<number | null>(null);
   const tablistId = useId();
-  const stageRef = useRef<HTMLDivElement>(null);
   const reveal = useReveal();
   const active = items[activeIndex];
-
-  // The vertical connector above the primary window follows the active chip.
-  useEffect(() => {
-    const place = () => {
-      const stage = stageRef.current;
-      const chip = document.getElementById(chipTabId(tablistId, activeIndex));
-      if (!stage || !chip) return;
-      // Measured on screen, so the window's tilt is included.
-      const c = chip.getBoundingClientRect();
-      const s = stage.getBoundingClientRect();
-      setTickX(c.left + c.width / 2 - s.left - 4);
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [activeIndex, tablistId]);
 
   return (
     <section
@@ -137,21 +119,7 @@ export default function HomePortfolioShowcase() {
           <StackedConnector />
 
           <div className="lg:pb-6">
-            <motion.div
-              ref={stageRef}
-              className="code-window-stage relative"
-              {...reveal(0.1)}
-            >
-              {/* Follows the active chip. */}
-              {tickX !== null && (
-                <Connector
-                  variant="vertical"
-                  length={32}
-                  className="absolute bottom-full transition-[left] duration-150"
-                  style={{ left: tickX }}
-                />
-              )}
-
+            <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
                 title={
