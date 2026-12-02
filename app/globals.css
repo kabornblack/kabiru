@@ -1229,6 +1229,27 @@ html[data-stack-open] .photo-stack .ps-sliver {
   padding-block: 8px;
 }
 
+/* The screenshot runs edge to edge inside the window; the details below lg
+   carry their own padding. */
+.showcase-preview .code-window-body {
+  padding: 0;
+}
+
+/* Project list (lg): every row spans the column, label on the left. */
+@media (min-width: 1024px) {
+  .projects-window--explorer .chip-tabs {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .projects-window--explorer .chip-tab {
+    width: 100%;
+    text-align: left;
+  }
+}
+
 .showcase-preview .host-pill {
   font-size: 11px;
 }

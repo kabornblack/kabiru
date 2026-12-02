@@ -22,10 +22,10 @@ const showcaseProjects = (): Project[] => {
 };
 
 /* Explorer geometry (lg), used to point the connector at the active chip:
-   title bar ≈ 41px + body padding 20px, then 30px chips with 8px gaps. */
+   title bar ≈ 41px + body padding 20px, then 30px chips with 6px gaps. */
 const ROW_OFFSET = 61;
 const ROW_HEIGHT = 30;
-const ROW_STEP = ROW_HEIGHT + 8;
+const ROW_STEP = ROW_HEIGHT + 6;
 
 /** Same type scale and clamp as the /portfolio cards. */
 function Details({ project }: { project: Project }) {
@@ -45,6 +45,31 @@ function Details({ project }: { project: Project }) {
         ))}
       </ul>
     </>
+  );
+}
+
+/** Teaser link to the full grid. */
+function ViewAll() {
+  return (
+    <Link
+      href="/portfolio"
+      className="focus-ring hit-target inline-flex items-center gap-1.5 font-mono text-[13px] text-[var(--cream-70)] transition-colors duration-200 hover:text-[var(--gold-400)]"
+    >
+      View all {projects.length} projects
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 12 12"
+        width="11"
+        height="11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
+      </svg>
+    </Link>
   );
 }
 
@@ -96,7 +121,7 @@ export default function HomePortfolioShowcase() {
 
           {/* lg: list and details in the left panel, preview on the right.
               Below lg the order is list, preview, details. */}
-          <div className="grid grid-cols-1 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
+          <div className="grid grid-cols-1 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-x-[var(--gap)]">
             <motion.div
               className="code-window-stage relative lg:col-start-1 lg:row-start-1"
               {...reveal(0.1)}
@@ -131,7 +156,6 @@ export default function HomePortfolioShowcase() {
                   activeIndex={activeIndex}
                   onSelect={setActiveIndex}
                   orientation={vertical ? "vertical" : "horizontal"}
-                  className="lg:flex-col lg:items-start"
                 />
 
                 {/* The selected project, under a hairline. All four share one
@@ -151,13 +175,18 @@ export default function HomePortfolioShowcase() {
                     ))}
                   </div>
                 </div>
+
+                {/* Last row of the panel (lg); below lg it sits after the preview. */}
+                <div className="mt-3 hidden border-t border-[var(--line)] pt-3 lg:block">
+                  <ViewAll />
+                </div>
               </CodeWindow>
             </motion.div>
 
             <StackedConnector stagger={1} />
 
             <motion.div
-              className="code-window-stage relative lg:col-start-2 lg:row-span-2 lg:row-start-1"
+              className="code-window-stage relative lg:col-start-2 lg:row-start-1"
               {...reveal(0.2)}
             >
               <CodeWindow
@@ -206,7 +235,7 @@ export default function HomePortfolioShowcase() {
                         aria-hidden={!isActive}
                         className="code-pane"
                       >
-                        <div className="relative aspect-[16/10] max-h-[420px] w-full overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ink-900)]">
+                        <div className="relative aspect-[16/10] max-h-[420px] w-full overflow-hidden bg-[var(--ink-900)]">
                           <Image
                             src={project.image}
                             alt={`${project.title} screenshot`}
@@ -232,7 +261,7 @@ export default function HomePortfolioShowcase() {
                         </div>
 
                         {/* Below lg the details sit under the preview. */}
-                        <div className="mt-3 flex flex-col gap-2 lg:hidden">
+                        <div className="flex flex-col gap-2 px-[var(--card-pad)] pt-3 pb-[var(--card-pad)] lg:hidden">
                           <Details project={project} />
                         </div>
                       </div>
@@ -242,29 +271,8 @@ export default function HomePortfolioShowcase() {
               </CodeWindow>
             </motion.div>
 
-            <motion.div
-              className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-4 lg:self-start"
-              {...reveal(0.3)}
-            >
-              <Link
-                href="/portfolio"
-                className="focus-ring hit-target inline-flex items-center gap-1.5 font-mono text-[13px] text-[var(--cream-70)] transition-colors duration-200 hover:text-[var(--gold-400)]"
-              >
-                View all {projects.length} projects
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 12 12"
-                  width="11"
-                  height="11"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
-                </svg>
-              </Link>
+            <motion.div className="mt-6 lg:hidden" {...reveal(0.3)}>
+              <ViewAll />
             </motion.div>
           </div>
         </div>
