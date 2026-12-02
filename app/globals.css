@@ -1219,6 +1219,47 @@ html[data-stack-open] .photo-stack .ps-sliver {
   color: var(--gold-400);
 }
 
+/* Home showcase preview window: the same compact chrome as the cards, and the
+   address in its bar is the one link, covering the window. */
+.showcase-preview {
+  position: relative;
+}
+
+.showcase-preview .code-window-bar {
+  padding-block: 8px;
+}
+
+/* The screenshot runs edge to edge inside the window; the details below lg
+   carry their own padding. */
+.showcase-preview .code-window-body {
+  padding: 0;
+}
+
+/* Project list (lg): every row spans the column, label on the left. */
+@media (min-width: 1024px) {
+  .projects-window--explorer .chip-tabs {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .projects-window--explorer .chip-tab {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+.showcase-preview .host-pill {
+  font-size: 11px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-preview:is(:hover, :focus-within) .project-arrow {
+    opacity: 1;
+  }
+}
+
 /* Shown on every device so the card reads as a link without hovering. */
 .project-arrow {
   position: absolute;
@@ -1578,10 +1619,11 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 
   /* Decorative code mockups: capped so they never set the row height; the
-     rare overflow scrolls inside the panel. Not the project browser window,
+     rare overflow scrolls inside the panel. Not the home project windows,
      project cards or the contact form (real content). */
   @media (min-width: 1024px) {
-    .code-window--tilted:not(.projects-window--main) .code-window-body {
+    .code-window--tilted:not(.projects-window--main):not(.projects-window--explorer)
+      .code-window-body {
       max-height: var(--code-max-h);
       overflow-y: auto;
       scrollbar-width: thin;
