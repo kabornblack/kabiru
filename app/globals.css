@@ -1142,9 +1142,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* The submit button is now the standard rust .btn-primary. */
 
-/* /portfolio project cards. Mouse and trackpad get a pointer-tracked tilt
-   (components/useCardTilt.ts) with a lift, light and "View project" pill.
-   Touch keeps the flat lift. */
+/* /portfolio project cards. Mouse and trackpad get the 3D pin hover
+   (components/Pin3D.tsx): the card tips back, a domain label floats above it
+   and radar rings pulse beneath. Touch keeps the flat lift; keyboard focus
+   gets the focus ring and warm edges, never the rotation. */
 .project-card {
   position: relative;
   transition:
@@ -1155,13 +1156,9 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* Positioned at all times, so hover only has to change z-index. */
 .project-slot,
+.project-cell,
 .project-tilt {
   position: relative;
-}
-
-.project-light,
-.project-view-pill {
-  display: none;
 }
 
 /* The card is one link: the title's ::after stretches over the whole card
@@ -1231,6 +1228,11 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
+/* Only the 3D pin hover shows this (see the motion block below). */
+.project-open-marker {
+  display: none;
+}
+
 /* Shown on every device so the card reads as a link without hovering. */
 .project-arrow {
   position: absolute;
@@ -1265,7 +1267,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
-/* Every fine-pointer visitor: warm edges and the pill fade. */
+/* Every fine-pointer visitor: warm edges. */
 @media (hover: hover) and (pointer: fine) {
   /* The hovered card rises above its neighbours. */
   .project-slot:is(:hover, :focus-within) {
@@ -1283,57 +1285,29 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .project-cell:is(:hover, :focus-within) .project-arrow {
     opacity: 1;
   }
-
-  .project-view-pill {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: fit-content;
-    height: fit-content;
-    pointer-events: none;
-    display: inline-flex;
-    min-height: 28px;
-    align-items: center;
-    border-radius: var(--radius-sm);
-    background: var(--rust-500);
-    padding: 0 12px;
-    font-size: 9.5px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cream-100);
-    opacity: 0;
-    transition:
-      opacity 220ms var(--ease-premium),
-      transform 220ms var(--ease-premium);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-view-pill {
-    opacity: 1;
-  }
 }
 
-/* Motion: lift, tilt, shadow, screenshot zoom and light. */
+/* 3D pin. Transform and opacity only: nothing here reaches layout, so card
+   heights and baselines are the grid's. The cell never transforms, so the
+   hover area stays put while the card tips inside it. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-cell {
-    perspective: 900px;
+    --pin-label-h: 22px;
+    --pin-line-h: 12px;
+    perspective: 1000px;
   }
 
-  /* Same function list at rest and on hover, so each part interpolates. */
   .project-tilt {
-    transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
-    transition: transform 220ms var(--ease-premium);
+    transform: rotateX(0deg) scale(1);
+    transition: transform 500ms var(--ease-premium);
+    /* Without its own layer the 44px shadow is re-rasterised every frame of
+       the tilt: p95 frame time doubled when sweeping a row. */
+    will-change: transform;
   }
 
-  .project-cell:is(:hover, :focus-within) .project-tilt {
-    transform: translateY(-6px) scale(1.015) rotateX(var(--card-rx, 0deg))
-      rotateY(var(--card-ry, 0deg));
-  }
-
-  /* Set once the enter transition has finished. */
-  .project-tilt[data-tracking] {
-    transition: none;
+  /* data-pin is set by pointer hover only, never by focus. */
+  .project-cell[data-pin] .project-tilt {
+    transform: rotateX(25deg) scale(0.92);
   }
 
   /* The shadow is painted once and only its opacity animates. */
@@ -1346,10 +1320,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
     box-shadow: 0 22px 44px -6px rgb(10 6 2 / 0.55);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 220ms var(--ease-premium);
+    transition: opacity 500ms var(--ease-premium);
   }
 
-  .project-cell:is(:hover, :focus-within) .project-tilt::before {
+  .project-cell[data-pin] .project-tilt::before {
     opacity: 1;
   }
 
@@ -1357,47 +1331,129 @@ html[data-stack-open] .photo-stack .ps-sliver {
     background-color: var(--ink-600);
   }
 
-  .project-card-media img {
-    transition: transform 320ms var(--ease-premium);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-card-media img {
-    transform: scale(1.04);
-  }
-
-  .project-light {
+  /* Label and line: fade and drop in with the tilt. */
+  .pin-top {
     position: absolute;
     top: 0;
-    bottom: 0;
     left: 0;
-    display: block;
-    width: 1px;
-    background: color-mix(in srgb, var(--gold-400) 22%, transparent);
-    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-    opacity: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     pointer-events: none;
-    transition: opacity 220ms var(--ease-premium);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 300ms var(--ease-premium),
+      transform 500ms var(--ease-premium);
   }
 
-  .project-cell:hover .project-light {
+  .project-cell[data-pin] .pin-top {
     opacity: 1;
-  }
-
-  .project-view-pill {
-    transform: translateY(6px);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-view-pill {
     transform: translateY(0);
   }
-}
 
-/* The pill still fades; this outranks the site-wide near-zero duration. */
-@media (prefers-reduced-motion: reduce) {
-  .project-view-pill {
-    transition-property: opacity;
-    transition-duration: 220ms !important;
+  /* Capped to the cell: a long title is cut with an ellipsis, never spilled. */
+  .pin-label {
+    display: block;
+    box-sizing: border-box;
+    height: var(--pin-label-h);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ink-700);
+    padding-inline: 12px;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    line-height: calc(var(--pin-label-h) - 2px);
+    color: var(--cream-100);
+    white-space: nowrap;
+  }
+
+  /* Open marker: a child of the tilted card, so it lies on the slanted plane.
+     Replaces the corner arrow while the pin is active. */
+  .project-open-marker {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(242 234 219 / 0.35);
+    border-radius: 50%;
+    background: rgb(242 234 219 / 0.12);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    color: rgb(242 234 219 / 0.6);
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ease-premium),
+      transform 180ms var(--ease-premium);
+  }
+
+  .project-cell[data-pin] .project-open-marker {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .project-cell[data-pin] .project-arrow {
+    opacity: 0;
+  }
+
+  /* Pin to card: transparent at the label, solid where it meets the card. */
+  .pin-line {
+    position: relative;
+    width: 1px;
+    height: var(--pin-line-h);
+    background: linear-gradient(to bottom, transparent, var(--gold-400));
+  }
+
+  .pin-line::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--gold-400);
+  }
+
+  /* Radar rings lie flat under the card. */
+  .pin-floor {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    perspective: 1000px;
+  }
+
+  .pin-floor-plane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: rotateX(70deg);
+  }
+
+  .pin-ring {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+    border: 1px solid color-mix(in srgb, var(--gold-400) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--gold-400) 6%, transparent);
   }
 }
 
