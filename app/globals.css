@@ -97,6 +97,14 @@
   --scramble-color: currentColor; /* rolling glyphs; e.g. var(--gold-hover) for a brighter tone */
 }
 
+/* Landing page density. Scoped to its scroll container so /portfolio (its own
+   <main>) keeps the roomier values above. The Hero sets its own spacing and
+   uses neither token. */
+#page-scroll-container {
+  --section-gap: clamp(56px, 7vh, 96px);
+  --heading-content-gap: clamp(24px, 3vh, 40px);
+}
+
 /* Smaller wings below 640px. Unlayered (like the tokens above) so it wins;
    --shell recomputes from it, keeping content on the wing/hairline join. */
 @media (max-width: 639px) {
@@ -1374,8 +1382,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
     white-space: nowrap;
   }
 
-  /* Open marker: a child of the tilted card, so it lies on the slanted plane.
-     Replaces the corner arrow while the pin is active. */
+  /* Open marker: a child of the tilted card (or the showcase window), so it
+     lies on the slanted plane. Replaces the corner arrow while the pin or a
+     pointer hover is active; keyboard focus never shows it. The dark outline
+     keeps it visible on light screenshots, the fill on dark ones. */
   .project-open-marker {
     position: absolute;
     inset: 0;
@@ -1385,9 +1395,9 @@ html[data-stack-open] .photo-stack .ps-sliver {
     height: 56px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(242 234 219 / 0.35);
+    border: 1px solid rgb(23 27 18 / 0.5);
     border-radius: 50%;
-    background: rgb(242 234 219 / 0.12);
+    background: rgb(242 234 219 / 0.18);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     color: rgb(242 234 219 / 0.6);
@@ -1399,12 +1409,14 @@ html[data-stack-open] .photo-stack .ps-sliver {
       transform 180ms var(--ease-premium);
   }
 
-  .project-cell[data-pin] .project-open-marker {
+  .project-cell[data-pin] .project-open-marker,
+  .showcase-preview:hover .project-open-marker {
     opacity: 1;
     transform: scale(1);
   }
 
-  .project-cell[data-pin] .project-arrow {
+  .project-cell[data-pin] .project-arrow,
+  .showcase-preview:hover .project-arrow {
     opacity: 0;
   }
 
@@ -1454,6 +1466,34 @@ html[data-stack-open] .photo-stack .ps-sliver {
     border: 1px solid color-mix(in srgb, var(--gold-400) 45%, transparent);
     border-radius: 50%;
     background: color-mix(in srgb, var(--gold-400) 6%, transparent);
+  }
+}
+
+/* Showcase window: a touch more tilt under the pointer. Only the angles
+   change, so the layout box, the overlap offset and the connectors stay put.
+   Registered so the angles interpolate (the float animation reads them). */
+@property --tilt-y {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tilt-x {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-preview {
+    transition:
+      --tilt-y 400ms var(--ease-premium),
+      --tilt-x 400ms var(--ease-premium);
+  }
+
+  .showcase-preview:hover {
+    --tilt-y: -7deg;
+    --tilt-x: 4.5deg;
   }
 }
 
@@ -1655,6 +1695,15 @@ html[data-stack-open] .photo-stack .ps-sliver {
       scrollbar-width: thin;
       scrollbar-color: var(--line-strong) transparent;
     }
+  }
+
+  /* A window whose content runs longer than its frame: clipped and faded at
+     the bottom instead of scrolling or stretching the section. */
+  .code-window--tilted.code-window--fade .code-window-body {
+    max-height: var(--code-fade-h, 260px);
+    overflow-y: hidden;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
   }
 
   .card .body-copy {

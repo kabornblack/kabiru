@@ -232,7 +232,7 @@ export default function AIEngineering() {
 
               <CodeWindow
                 title="AI Boundaries"
-                className="code-window--tilted ai-window--secondary"
+                className="code-window--tilted code-window--fade ai-window--secondary"
               >
                 <div>
                   <span className="text-[var(--gold)]">export const </span>

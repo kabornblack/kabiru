@@ -221,6 +221,20 @@ export default function HomePortfolioShowcase() {
                           sizes="(min-width: 1280px) 575px, (min-width: 1024px) 50vw, (min-width: 768px) calc(100vw - 120px), calc(100vw - 80px)"
                           className="object-cover object-top"
                         />
+                        <span aria-hidden="true" className="project-open-marker">
+                          <svg
+                            viewBox="0 0 12 12"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
+                          </svg>
+                        </span>
                         <span aria-hidden="true" className="project-arrow">
                           <svg
                             viewBox="0 0 12 12"
