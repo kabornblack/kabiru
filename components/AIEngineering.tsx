@@ -167,7 +167,7 @@ export default function AIEngineering() {
 
           <StackedConnector />
 
-          <div className="lg:pb-6">
+          <div>
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}

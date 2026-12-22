@@ -239,7 +239,7 @@ export default function Design() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
+          <div className="lg:col-start-1 lg:row-start-1">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}

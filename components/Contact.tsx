@@ -83,7 +83,7 @@ function Contact() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
+          <div className="lg:col-start-1 lg:row-start-1">
             {/* No tilt on either panel: the main one holds a form. */}
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow title="Send a Message">
