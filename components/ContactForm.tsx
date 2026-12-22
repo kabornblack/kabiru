@@ -29,7 +29,7 @@ function ContactForm() {
 
     try {
       const { default: confetti } = await import("canvas-confetti");
-      // canvas-confetti needs literal colours: gold-400, gold-300, rust-400, cream-100.
+      // canvas-confetti needs literal colors: gold-400, gold-300, rust-400, cream-100.
       const colors = ["#C9A96B", "#D9BE86", "#A84A33", "#F2EADB"];
       confetti({
         particleCount: 120,

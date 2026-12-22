@@ -19,7 +19,7 @@ type AdrBlock = { label: string; items: PlainItem[] };
 
 const ADR: AdrBlock[] = [
   {
-    label: "Context",
+    label: "Why",
     items: [
       {
         label: "The risk",
@@ -32,7 +32,7 @@ const ADR: AdrBlock[] = [
     ],
   },
   {
-    label: "Decision",
+    label: "What I decided",
     items: [
       {
         label: "Where I use it",
@@ -49,10 +49,10 @@ const ADR: AdrBlock[] = [
     ],
   },
   {
-    label: "Trade-offs",
+    label: "What it costs",
     items: [
       {
-        label: "What it costs",
+        label: "The price",
         text: "Some speed goes on review and testing: generated code earns trust through tests, not through how confident it sounds.",
       },
       {
@@ -66,7 +66,7 @@ const ADR: AdrBlock[] = [
     ],
   },
   {
-    label: "Consequences",
+    label: "What follows",
     items: [
       {
         label: "The result",
@@ -176,7 +176,7 @@ export default function AIEngineering() {
                 dots={false}
                 title={
                   <ChipTabs
-                    label="How I use AI, by section"
+                    label="How I use AI: why, what I decided, what it costs, what follows"
                     idPrefix={adrId}
                     tabs={ADR.map((block) => block.label)}
                     activeIndex={activeAdr}

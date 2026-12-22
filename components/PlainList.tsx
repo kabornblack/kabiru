@@ -7,7 +7,7 @@ export type PlainItem = {
   text?: ReactNode;
   /** Optional unlabelled sub-points under the sentence. */
   sub?: string[];
-  /** A colour swatch shown before the text (palette rows). */
+  /** A color swatch shown before the text (palette rows). */
   swatch?: string;
 };
 
@@ -15,7 +15,7 @@ export type PlainItem = {
  * Plain, readable list for the content of the floating windows: a small gold
  * square, a label in the site's label style, then a sentence in the body
  * font. The `rows` variant puts label and value on one line (for short
- * values such as colours); it is used only where the value is a single token.
+ * values such as colors); it is used only where the value is a single token.
  */
 export default function PlainList({
   items,

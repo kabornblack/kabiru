@@ -11,7 +11,7 @@ import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 type Palette = {
   name: string;
-  /** Plain-English description of how the colours relate. */
+  /** Plain-English description of how the colors relate. */
   scheme: string;
   primary: string;
   secondary: string;
@@ -20,12 +20,12 @@ type Palette = {
   text: string;
 };
 
-/* Demo palettes for the switcher. Buttons use --surface as their text colour,
+/* Demo palettes for the switcher. Buttons use --surface as their text color,
    so every primary is light enough for dark text to pass AA on it. */
 const PALETTES: Palette[] = [
   {
     name: "Aurora",
-    scheme: "Neighbouring colours on the colour wheel: teal, sky blue and green.",
+    scheme: "Neighboring colors on the color wheel: teal, sky blue and green.",
     primary: "#2DD4BF",
     secondary: "#38BDF8",
     accent: "#4ADE80",
@@ -34,7 +34,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Sunset",
-    scheme: "Neighbouring colours on the colour wheel: rose, orange and yellow.",
+    scheme: "Neighboring colors on the color wheel: rose, orange and yellow.",
     primary: "#FB7185",
     secondary: "#FB923C",
     accent: "#FACC15",
@@ -43,7 +43,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Ocean",
-    scheme: "Opposites on the colour wheel: blue and orange.",
+    scheme: "Opposites on the color wheel: blue and orange.",
     primary: "#60A5FA",
     secondary: "#A5B4FC",
     accent: "#FDBA74",
@@ -52,7 +52,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Ember",
-    scheme: "Three colours spaced evenly around the wheel: orange, green and violet.",
+    scheme: "Three colors spaced evenly around the wheel: orange, green and violet.",
     primary: "#F97316",
     secondary: "#22C55E",
     accent: "#A855F7",
@@ -61,7 +61,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Mint",
-    scheme: "One colour paired with the two either side of its opposite: mint, pink and coral.",
+    scheme: "One color paired with the two either side of its opposite: mint, pink and coral.",
     primary: "#34D399",
     secondary: "#F472B6",
     accent: "#FCA5A5",
@@ -73,8 +73,8 @@ const PALETTES: Palette[] = [
 const TOKENS = ["primary", "secondary", "accent", "surface", "text"] as const;
 
 const TOKEN_LABELS: Record<(typeof TOKENS)[number], string> = {
-  primary: "Main colour",
-  secondary: "Second colour",
+  primary: "Main color",
+  secondary: "Second color",
   accent: "Accent",
   surface: "Background",
   text: "Text",
@@ -164,7 +164,7 @@ const DELIVERABLES = [
   {
     title: "Social Graphic",
     description:
-      "On-brand graphics sized for the platform they live on, sharing colour and type with the product they promote.",
+      "On-brand graphics sized for the platform they live on, sharing color and type with the product they promote.",
   },
   {
     title: "Marketing",
@@ -192,7 +192,7 @@ export default function Design() {
 
   const tabs = (
     <ChipTabs
-      label="Colour palettes"
+      label="Color palettes"
       idPrefix={tablistId}
       tabs={PALETTES.map((palette) => palette.name)}
       activeIndex={activeIndex}
@@ -258,7 +258,7 @@ export default function Design() {
                       className="code-pane"
                     >
                       <PlainList
-                        items={[{ label: "Colour scheme", text: palette.scheme }]}
+                        items={[{ label: "Color scheme", text: palette.scheme }]}
                       />
                       <PlainList
                         variant="rows"

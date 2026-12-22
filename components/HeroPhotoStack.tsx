@@ -19,7 +19,7 @@ const PHOTOS = [
   {
     src: "/kabiru2.jpg",
     size: 460,
-    alt: "Close-up of Kabiru Shaibu in glasses and a blue-patterned white shirt, in front of a colourful painting",
+    alt: "Close-up of Kabiru Shaibu in glasses and a blue-patterned white shirt, in front of a colorful painting",
   },
 ] as const;
 

@@ -46,7 +46,7 @@ const DETAILS = [
   },
   {
     title: "What I Value",
-    body: "Clarity, ownership, and honest trade-offs. I prefer simple systems that teams can reason about, feedback that improves the product, and collaboration that keeps users and business outcomes at the centre of every decision.",
+    body: "Clarity, ownership, and honest trade-offs. I prefer simple systems that teams can reason about, feedback that improves the product, and collaboration that keeps users and business outcomes at the center of every decision.",
   },
   {
     title: "Where I Thrive",

@@ -14,7 +14,7 @@ const skillCategories: SkillCategory[] = [
     title: "Frontend",
     subtitle: "Accessible, well-designed interfaces",
     description:
-      "I build the screens people use, with React and TypeScript: cleanly organised, accessible, and fast enough to hold up in real use, not just in demos.",
+      "I build the screens people use, with React and TypeScript: cleanly organized, accessible, and fast enough to hold up in real use, not just in demos.",
     points: [
       "Responsive layouts for desktop, tablet and mobile",
       "Reusable interface components that catch mistakes early",
@@ -188,7 +188,7 @@ const skillCategories: SkillCategory[] = [
     description:
       "I work with several kinds of databases, hosted backend platforms and cloud services, and I package apps so they deploy the same way every time.",
     points: [
-      "Planning how data is organised in PostgreSQL, and querying it with SQL",
+      "Planning how data is organized in PostgreSQL, and querying it with SQL",
       "Hosted backend and file-storage services",
       "Packaging apps so they run the same everywhere (containers)",
     ],
@@ -245,7 +245,7 @@ const skillCategories: SkillCategory[] = [
       "I use AI at every stage (planning, building, debugging, documenting and reviewing) while the important technical decisions stay with people.",
     points: [
       "Using AI to plan and build",
-      "Organised workflows where several AI agents work on a task together",
+      "Organized workflows where several AI agents work on a task together",
       "Automating routine work, fixing bugs and writing documentation",
     ],
     items: [
@@ -301,7 +301,7 @@ const skillCategories: SkillCategory[] = [
     points: [
       "Signing in securely with a crypto wallet",
       "Connecting web pages to blockchain networks",
-      "Designing the structure of decentralised apps",
+      "Designing the structure of decentralized apps",
     ],
     items: [
       {

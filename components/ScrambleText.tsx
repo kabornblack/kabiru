@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
  * Layout never moves: the real label stays in place (hidden while the effect
  * runs) and the rolling letters are drawn in an absolutely positioned layer
  * whose slots match the real glyph positions. Assistive tech reads the
- * visually hidden copy of the label only. Timing and colour live in the
+ * visually hidden copy of the label only. Timing and color live in the
  * --scramble-* custom properties in globals.css.
  */
 
