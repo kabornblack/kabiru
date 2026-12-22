@@ -831,6 +831,12 @@ html[data-stack-open] .photo-stack .ps-sliver {
   line-height: 1.5;
 }
 
+.plain-list--compact {
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.42;
+}
+
 .plain-item {
   position: relative;
   padding-left: 16px;
