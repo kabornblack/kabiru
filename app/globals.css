@@ -50,11 +50,11 @@
   /* ---- Layout ---- */
   /* The eave rules take the outer width; content is derived from it so
      its edges land exactly on each wing/hairline join (the page spine). */
-  --shell-rule: 80rem; /* 1280px — the eave rules only */
+  --shell-rule: 72rem; /* 1152px — the eave rules only */
   --nav-h: 4.25rem; /* fixed Header height: its h-17 (68px); HEADER_HEIGHT in lib/scroll.ts */
   --wing-w: 56px; /* wing viewBox 0 0 56 28, drawn 1:1; 24px below 640px */
   --wing-h: 28px;
-  --shell: calc(var(--shell-rule) - 2 * var(--wing-w)); /* content: 1168px */
+  --shell: calc(var(--shell-rule) - 2 * var(--wing-w)); /* content: 1040px */
   --shell-narrow: 64rem; /* long-form prose blocks only, same axis */
   --gutter: clamp(16px, 4vw, 40px);
 
@@ -62,7 +62,7 @@
   --gap: clamp(20px, 2vw, 28px); /* every layout grid / flex gap */
   --card-pad: clamp(16px, 1.4vw, 22px); /* cards and code panels */
   --intro-gap: clamp(32px, 4vh, 48px); /* intro paragraph → first content row */
-  --code-max-h: 320px; /* code mockups stop setting the row height (lg+) */
+  --code-max-h: 440px; /* safety net only: window bodies hold plain lists now (lg+) */
   /* End of one section to the next section top hairline. Each section
      pads half of it above and below, so the band seam sits midway. */
   --section-gap: clamp(96px, 12vh, 168px);
@@ -95,6 +95,14 @@
   --scramble-max: 600ms; /* long labels lock faster to stay under this */
   --scramble-step: 16ms; /* how often a rolling letter changes glyph */
   --scramble-color: currentColor; /* rolling glyphs; e.g. var(--gold-hover) for a brighter tone */
+}
+
+/* Landing page density. Scoped to its scroll container so /portfolio (its own
+   <main>) keeps the roomier values above. The Hero sets its own spacing and
+   uses neither token. */
+#page-scroll-container {
+  --section-gap: clamp(56px, 7vh, 96px);
+  --heading-content-gap: clamp(24px, 3vh, 40px);
 }
 
 /* Smaller wings below 640px. Unlayered (like the tokens above) so it wins;
@@ -809,6 +817,111 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
+/* Plain lists inside the windows (components/PlainList.tsx): a 4px gold square,
+   a label in the label style, then a sentence in the body font. */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  line-height: 1.5;
+}
+
+.plain-item {
+  position: relative;
+  padding-left: 16px;
+}
+
+.plain-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.5px; /* centre of the 11px label's first line */
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+}
+
+.plain-label {
+  display: block;
+}
+
+.plain-text {
+  margin-top: 1px;
+  color: var(--text-muted);
+}
+
+.plain-sub {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.plain-sub > li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.plain-sub > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  opacity: 0.55;
+}
+
+/* Label and a single short value on one line (colour rows). */
+.plain-list--rows {
+  gap: 6px;
+}
+
+.plain-list--rows .plain-item {
+  display: grid;
+  grid-template-columns: var(--plain-label-w, 8.5rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+}
+
+/* Both columns share a 24px first line, so the label sits level with the text
+   and the square lines up with both. */
+.plain-list--rows .plain-label {
+  line-height: 24px;
+}
+
+.plain-list--rows .plain-item::before {
+  top: 10px;
+}
+
+.plain-list--rows .plain-text {
+  margin-top: 0;
+  min-height: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  color: var(--text-primary);
+}
+
+.plain-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
 /* Floating code windows with gold connectors (About, Skills) */
 /* Flat editorial panels: depth from the ink-700 surface and a hairline with
    a hint of gold (where the gold connectors land), no blur shadows. */
@@ -996,13 +1109,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   --float-duration: 10s;
 }
 
-.skills-window--secondary {
-  --tilt-y: 5deg;
-  --tilt-x: 3deg;
-  --float-duration: 12s;
-  --float-delay: -5s;
-}
-
 /* AI Engineering mirrors About's tilt (panels on the right). */
 .ai-window--primary {
   --tilt-y: -6deg;
@@ -1081,17 +1187,11 @@ html[data-stack-open] .photo-stack .ps-sliver {
   box-shadow: inset 0 0 0 1px var(--palette-secondary);
 }
 
-.design-pass {
-  background: color-mix(in srgb, var(--palette-primary) 18%, transparent);
-  color: var(--palette-primary);
-}
-
 .design-preview-card,
 .design-preview-badge,
 .design-preview-primary,
 .design-preview-secondary,
-.design-preview-bar,
-.design-pass {
+.design-preview-bar {
   transition:
     background-color 200ms var(--ease-premium),
     color 200ms var(--ease-premium),
@@ -1142,9 +1242,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* The submit button is now the standard rust .btn-primary. */
 
-/* /portfolio project cards. Mouse and trackpad get a pointer-tracked tilt
-   (components/useCardTilt.ts) with a lift, light and "View project" pill.
-   Touch keeps the flat lift. */
+/* /portfolio project cards. Mouse and trackpad get the 3D pin hover
+   (components/Pin3D.tsx): the card tips back, a domain label floats above it
+   and radar rings pulse beneath. Touch keeps the flat lift; keyboard focus
+   gets the focus ring and warm edges, never the rotation. */
 .project-card {
   position: relative;
   transition:
@@ -1155,13 +1256,9 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 /* Positioned at all times, so hover only has to change z-index. */
 .project-slot,
+.project-cell,
 .project-tilt {
   position: relative;
-}
-
-.project-light,
-.project-view-pill {
-  display: none;
 }
 
 /* The card is one link: the title's ::after stretches over the whole card
@@ -1205,14 +1302,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
   color: var(--gold-400);
 }
 
-/* Home showcase preview window: the same compact chrome as the cards, and the
-   address in its bar is the one link, covering the window. */
+/* Home showcase preview window: chip tabs in the bar like the other windows,
+   and the screenshot is the one link (.showcase-media, see .project-link). */
 .showcase-preview {
   position: relative;
-}
-
-.showcase-preview .code-window-bar {
-  padding-block: 8px;
 }
 
 /* The screenshot runs edge to edge inside the window; the details below lg
@@ -1221,14 +1314,15 @@ html[data-stack-open] .photo-stack .ps-sliver {
   padding: 0;
 }
 
-.showcase-preview .host-pill {
-  font-size: 11px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .showcase-preview:is(:hover, :focus-within) .project-arrow {
     opacity: 1;
   }
+}
+
+/* Only the 3D pin hover shows this (see the motion block below). */
+.project-open-marker {
+  display: none;
 }
 
 /* Shown on every device so the card reads as a link without hovering. */
@@ -1265,7 +1359,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
-/* Every fine-pointer visitor: warm edges and the pill fade. */
+/* Every fine-pointer visitor: warm edges. */
 @media (hover: hover) and (pointer: fine) {
   /* The hovered card rises above its neighbours. */
   .project-slot:is(:hover, :focus-within) {
@@ -1283,57 +1377,44 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .project-cell:is(:hover, :focus-within) .project-arrow {
     opacity: 1;
   }
-
-  .project-view-pill {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: fit-content;
-    height: fit-content;
-    pointer-events: none;
-    display: inline-flex;
-    min-height: 28px;
-    align-items: center;
-    border-radius: var(--radius-sm);
-    background: var(--rust-500);
-    padding: 0 12px;
-    font-size: 9.5px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cream-100);
-    opacity: 0;
-    transition:
-      opacity 220ms var(--ease-premium),
-      transform 220ms var(--ease-premium);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-view-pill {
-    opacity: 1;
-  }
 }
 
-/* Motion: lift, tilt, shadow, screenshot zoom and light. */
+/* 3D pin. Transform and opacity only: nothing here reaches layout, so card
+   heights and baselines are the grid's. The cell never transforms, so the
+   hover area stays put while the card tips inside it. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-cell {
-    perspective: 900px;
+    --pin-label-h: 22px;
+    --pin-line-h: 70px;
+    --pin-rx: 50deg;
+    --pin-scale: 0.75;
+    --pin-floor-b: 58.7px;
+    /* 600px rather than the vendored 1000px: at 50deg the near edge flares
+       wider and the card stays larger, so more drama without a steeper tilt. */
+    perspective: var(--pin-perspective, 600px);
   }
 
-  /* Same function list at rest and on hover, so each part interpolates. */
+  /* Below 1280px the grid is tighter, so the tilt falls back to variant A. */
+  @media (max-width: 1279px) {
+    .project-cell {
+      --pin-line-h: 49.5px;
+      --pin-rx: 40deg;
+      --pin-scale: 0.85;
+      --pin-floor-b: 28.6px;
+    }
+  }
+
   .project-tilt {
-    transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
-    transition: transform 220ms var(--ease-premium);
+    transform: rotateX(0deg) scale(1);
+    transition: transform 500ms var(--ease-premium);
+    /* Without its own layer the 44px shadow is re-rasterised every frame of
+       the tilt: p95 frame time doubled when sweeping a row. */
+    will-change: transform;
   }
 
-  .project-cell:is(:hover, :focus-within) .project-tilt {
-    transform: translateY(-6px) scale(1.015) rotateX(var(--card-rx, 0deg))
-      rotateY(var(--card-ry, 0deg));
-  }
-
-  /* Set once the enter transition has finished. */
-  .project-tilt[data-tracking] {
-    transition: none;
+  /* data-pin is set by pointer hover only, never by focus. */
+  .project-cell[data-pin] .project-tilt {
+    transform: rotateX(var(--pin-rx)) scale(var(--pin-scale));
   }
 
   /* The shadow is painted once and only its opacity animates. */
@@ -1346,10 +1427,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
     box-shadow: 0 22px 44px -6px rgb(10 6 2 / 0.55);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 220ms var(--ease-premium);
+    transition: opacity 500ms var(--ease-premium);
   }
 
-  .project-cell:is(:hover, :focus-within) .project-tilt::before {
+  .project-cell[data-pin] .project-tilt::before {
     opacity: 1;
   }
 
@@ -1357,47 +1438,162 @@ html[data-stack-open] .photo-stack .ps-sliver {
     background-color: var(--ink-600);
   }
 
-  .project-card-media img {
-    transition: transform 320ms var(--ease-premium);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-card-media img {
-    transform: scale(1.04);
-  }
-
-  .project-light {
+  /* Label and line: fade and drop in with the tilt. */
+  .pin-top {
     position: absolute;
     top: 0;
-    bottom: 0;
     left: 0;
-    display: block;
-    width: 1px;
-    background: color-mix(in srgb, var(--gold-400) 22%, transparent);
-    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-    opacity: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     pointer-events: none;
-    transition: opacity 220ms var(--ease-premium);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 300ms var(--ease-premium),
+      transform 500ms var(--ease-premium);
   }
 
-  .project-cell:hover .project-light {
+  .project-cell[data-pin] .pin-top {
     opacity: 1;
-  }
-
-  .project-view-pill {
-    transform: translateY(6px);
-  }
-
-  .project-cell:is(:hover, :focus-within) .project-view-pill {
     transform: translateY(0);
+  }
+
+  /* Capped to the cell: a long title is cut with an ellipsis, never spilled. */
+  .pin-label {
+    display: block;
+    box-sizing: border-box;
+    height: var(--pin-label-h);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ink-700);
+    padding-inline: 12px;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    line-height: calc(var(--pin-label-h) - 2px);
+    color: var(--cream-100);
+    white-space: nowrap;
+  }
+
+  /* Open marker: a child of the tilted card (or the showcase window), so it
+     lies on the slanted plane. Replaces the corner arrow while the pin or a
+     pointer hover is active; keyboard focus never shows it. A dark disc with
+     a light ring and a light arrow reads on any screenshot, like a video
+     play button. */
+  .project-open-marker {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(242 234 219 / 0.45);
+    border-radius: 50%;
+    background: rgb(23 27 18 / 0.55);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    color: rgb(242 234 219 / 0.9);
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ease-premium),
+      transform 180ms var(--ease-premium);
+  }
+
+  .project-cell[data-pin] .project-open-marker,
+  .showcase-media:hover .project-open-marker {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .project-cell[data-pin] .project-arrow,
+  .showcase-media:hover .project-arrow {
+    opacity: 0;
+  }
+
+  /* Pin to card: transparent at the label, solid where it meets the card. */
+  .pin-line {
+    position: relative;
+    width: 1px;
+    height: var(--pin-line-h);
+    background: linear-gradient(to bottom, transparent, var(--gold-400));
+  }
+
+  .pin-line::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--gold-400);
+  }
+
+  /* Radar rings lie flat under the card. */
+  .pin-floor {
+    position: absolute;
+    left: 50%;
+    bottom: var(--pin-floor-b, 8px);
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    perspective: 1000px;
+  }
+
+  .pin-floor-plane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: rotateX(70deg);
+  }
+
+  .pin-ring {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+    border: 1px solid color-mix(in srgb, var(--gold-400) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--gold-400) 6%, transparent);
   }
 }
 
-/* The pill still fades; this outranks the site-wide near-zero duration. */
-@media (prefers-reduced-motion: reduce) {
-  .project-view-pill {
-    transition-property: opacity;
-    transition-duration: 220ms !important;
+/* Showcase window: a touch more tilt under the pointer. Only the angles
+   change, so the layout box, the overlap offset and the connectors stay put.
+   Registered so the angles interpolate (the float animation reads them). */
+@property --tilt-y {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tilt-x {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-preview {
+    transition:
+      --tilt-y 400ms var(--ease-premium),
+      --tilt-x 400ms var(--ease-premium);
+  }
+
+  .showcase-preview:hover {
+    --tilt-y: -7deg;
+    --tilt-x: 4.5deg;
   }
 }
 
@@ -1747,4 +1943,45 @@ html[data-stack-open] .photo-stack .ps-sliver {
       transition: none;
     }
   }
+}
+
+/* ---- Compact scale: Design, AI Engineering, Contact ----
+   Scale only: padding, gaps inside a block, line-height and the size of the
+   sentences in the windows. Nothing here moves a block, changes a column or
+   touches the shared --gap, so connectors and overlaps keep their geometry. */
+:is(#design, #ai-engineering, #contact) {
+  --card-pad: clamp(13px, 1.05vw, 16px);
+  --intro-gap: clamp(24px, 3vh, 36px);
+  --card-gap: clamp(12px, 1.2vw, 16px);
+}
+
+:is(#design, #ai-engineering, #contact) .code-window-bar {
+  padding-block: 7px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list {
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows {
+  gap: 3px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-label {
+  line-height: 22px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-item::before {
+  top: 9px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-text {
+  min-height: 22px;
+}
+
+:is(#design, #ai-engineering, #contact) .card .body-copy {
+  margin-top: 6px;
+  line-height: 1.5;
 }

@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
-import { CodePunct, CodeWindow, useReveal } from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import PlainList from "./PlainList";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 type Palette = {
   name: string;
-  harmony: string;
+  /** Plain-English description of how the colors relate. */
+  scheme: string;
   primary: string;
   secondary: string;
   accent: string;
@@ -18,12 +20,12 @@ type Palette = {
   text: string;
 };
 
-/* Demo palettes for the switcher. Buttons use --surface as their text colour,
+/* Demo palettes for the switcher. Buttons use --surface as their text color,
    so every primary is light enough for dark text to pass AA on it. */
 const PALETTES: Palette[] = [
   {
     name: "Aurora",
-    harmony: "analogous: teal + sky + green",
+    scheme: "Neighboring colors on the color wheel: teal, sky blue and green.",
     primary: "#2DD4BF",
     secondary: "#38BDF8",
     accent: "#4ADE80",
@@ -32,7 +34,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Sunset",
-    harmony: "analogous: rose + orange + yellow",
+    scheme: "Neighboring colors on the color wheel: rose, orange and yellow.",
     primary: "#FB7185",
     secondary: "#FB923C",
     accent: "#FACC15",
@@ -41,7 +43,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Ocean",
-    harmony: "complementary: blue + orange",
+    scheme: "Opposites on the color wheel: blue and orange.",
     primary: "#60A5FA",
     secondary: "#A5B4FC",
     accent: "#FDBA74",
@@ -50,7 +52,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Ember",
-    harmony: "triadic: orange + green + violet",
+    scheme: "Three colors spaced evenly around the wheel: orange, green and violet.",
     primary: "#F97316",
     secondary: "#22C55E",
     accent: "#A855F7",
@@ -59,7 +61,7 @@ const PALETTES: Palette[] = [
   },
   {
     name: "Mint",
-    harmony: "split-complementary: mint + pink + coral",
+    scheme: "One color paired with the two either side of its opposite: mint, pink and coral.",
     primary: "#34D399",
     secondary: "#F472B6",
     accent: "#FCA5A5",
@@ -69,6 +71,14 @@ const PALETTES: Palette[] = [
 ];
 
 const TOKENS = ["primary", "secondary", "accent", "surface", "text"] as const;
+
+const TOKEN_LABELS: Record<(typeof TOKENS)[number], string> = {
+  primary: "Main color",
+  secondary: "Second color",
+  accent: "Accent",
+  surface: "Background",
+  text: "Text",
+};
 
 /* WCAG 2.x relative luminance and contrast ratio. */
 const channel = (value: number) => {
@@ -90,8 +100,17 @@ const contrastRatio = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-const passLabel = (ratio: number) =>
-  ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : null;
+const passSentence = (ratio: number) =>
+  ratio >= 7
+    ? "passes the highest accessibility level (AAA)."
+    : ratio >= 4.5
+      ? "passes the standard accessibility level (AA)."
+      : "falls below the accessibility minimum.";
+
+const contrastText = (fg: string, bg: string) => {
+  const ratio = contrastRatio(fg, bg);
+  return `${ratio.toFixed(1)} to 1, which ${passSentence(ratio)}`;
+};
 
 const PRINCIPLES = [
   {
@@ -145,7 +164,7 @@ const DELIVERABLES = [
   {
     title: "Social Graphic",
     description:
-      "On-brand graphics sized for the platform they live on, sharing colour and type with the product they promote.",
+      "On-brand graphics sized for the platform they live on, sharing color and type with the product they promote.",
   },
   {
     title: "Marketing",
@@ -156,29 +175,6 @@ const DELIVERABLES = [
 
 const BAR_HEIGHTS = [45, 72, 58, 90, 66] as const;
 const BAR_TOKENS = ["primary", "secondary", "accent", "primary", "secondary"] as const;
-
-const ContrastRow = ({
-  label,
-  fg,
-  bg,
-}: {
-  label: string;
-  fg: string;
-  bg: string;
-}) => {
-  const ratio = contrastRatio(fg, bg);
-  const pass = passLabel(ratio);
-
-  return (
-    <div className="flex flex-wrap items-center gap-x-2">
-      <span className="text-[var(--text-muted)]">{label}</span>
-      <span className="text-[var(--text-primary)]">{ratio.toFixed(2)}:1</span>
-      {pass && (
-        <span className="design-pass rounded px-1.5 text-[13px]">{pass}</span>
-      )}
-    </div>
-  );
-};
 
 export default function Design() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -196,7 +192,7 @@ export default function Design() {
 
   const tabs = (
     <ChipTabs
-      label="Colour palettes"
+      label="Color palettes"
       idPrefix={tablistId}
       tabs={PALETTES.map((palette) => palette.name)}
       activeIndex={activeIndex}
@@ -243,7 +239,7 @@ export default function Design() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
+          <div className="lg:col-start-1 lg:row-start-1">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -261,37 +257,25 @@ export default function Design() {
                       aria-hidden={index !== activeIndex}
                       className="code-pane"
                     >
-                      <div className="grid grid-cols-[auto_1fr] gap-x-2">
-                        <span className="text-[var(--gold)]">{"//"}</span>
-                        <span className="text-[var(--text-muted)]">
-                          {palette.harmony}
-                        </span>
-                      </div>
-                      <div className="mt-2 text-[var(--text-primary)]">
-                        :root <CodePunct>{"{"}</CodePunct>
-                      </div>
-                      {TOKENS.map((token) => (
-                        <div
-                          key={token}
-                          className="flex items-center pl-4"
-                        >
-                          <span className="text-[var(--gold)]">--{token}</span>
-                          <CodePunct>:</CodePunct>
-                          <span
-                            aria-hidden="true"
-                            className="mx-2 h-3.5 w-3.5 shrink-0 rounded-[3px] ring-1 ring-[var(--line-strong)]"
-                            style={{ background: palette[token] }}
-                          />
-                          <span className="text-[var(--text-primary)]">
-                            {palette[token]}
-                          </span>
-                          <CodePunct>;</CodePunct>
-                        </div>
-                      ))}
-                      <CodePunct>{"}"}</CodePunct>
+                      <PlainList
+                        items={[{ label: "Color scheme", text: palette.scheme }]}
+                      />
+                      <PlainList
+                        variant="rows"
+                        className="mt-3"
+                        items={TOKENS.map((token) => ({
+                          label: TOKEN_LABELS[token],
+                          swatch: palette[token],
+                          text: (
+                            <span className="font-mono text-[13px]">
+                              {palette[token]}
+                            </span>
+                          ),
+                        }))}
+                      />
                       <div
                         aria-hidden="true"
-                        className="mt-4 h-3 rounded-full"
+                        className="mt-3 h-3 rounded-full"
                         style={{
                           background: `linear-gradient(90deg, ${palette.primary}, ${palette.secondary}, ${palette.accent})`,
                         }}
@@ -319,7 +303,7 @@ export default function Design() {
                 title="Live Preview"
                 className="code-window--tilted design-window--secondary"
               >
-                <div className="design-preview space-y-4">
+                <div className="design-preview space-y-3">
                   <div aria-hidden="true" className="space-y-3">
                     <div className="design-preview-card rounded-[var(--radius-sm)] p-3 font-sans">
                       <div className="flex items-center justify-between gap-2">
@@ -333,7 +317,7 @@ export default function Design() {
                       <p className="mt-1 text-[13px] opacity-85">
                         Label, headline, supporting copy, single action.
                       </p>
-                      <div className="mt-3 flex h-12 items-end gap-1.5">
+                      <div className="mt-2.5 flex h-10 items-end gap-1.5">
                         {BAR_HEIGHTS.map((height, index) => (
                           <span
                             key={index}
@@ -356,25 +340,26 @@ export default function Design() {
                     </div>
                   </div>
 
-                  <div className="space-y-1" aria-live="polite">
-                    <ContrastRow
-                      label="text / surface"
-                      fg={active.text}
-                      bg={active.surface}
-                    />
-                    <ContrastRow
-                      label="button / primary"
-                      fg={active.surface}
-                      bg={active.primary}
-                    />
-                  </div>
+                  <PlainList
+                    live
+                    items={[
+                      {
+                        label: "Text on background",
+                        text: contrastText(active.text, active.surface),
+                      },
+                      {
+                        label: "Button text",
+                        text: contrastText(active.surface, active.primary),
+                      },
+                    ]}
+                  />
                 </div>
               </CodeWindow>
             </motion.div>
           </div>
         </div>
 
-        <div className="grid auto-rows-fr grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-3">
+        <div className="grid auto-rows-fr grid-cols-1 gap-[var(--card-gap,var(--gap))] pt-[var(--intro-gap)] md:grid-cols-3">
           {PRINCIPLES.map((principle, index) => (
             <motion.div key={principle.title} className="card flex h-full flex-col" {...reveal(0.05 * (index % 3))}>
               <h3 className="title-sm">
@@ -398,7 +383,7 @@ export default function Design() {
             </p>
           </motion.div>
 
-          <div className="mt-6 grid auto-rows-fr grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 xl:grid-cols-5">
+          <div className="mt-5 grid auto-rows-fr grid-cols-1 gap-[var(--card-gap,var(--gap))] sm:grid-cols-2 xl:grid-cols-5">
             {DELIVERABLES.map((deliverable, index) => (
               <motion.div key={deliverable.title} className="card flex h-full flex-col" {...reveal(0.05 * index)}>
                 <h4 className="title-sm text-base">

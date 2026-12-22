@@ -37,7 +37,7 @@ const WINGS: Record<
 
 /**
  * One angled wing: an SVG whose 1px non-scaling stroke fades from the
- * hairline colour to gold, then dissolves to nothing at the tip.
+ * hairline color to gold, then dissolves to nothing at the tip.
  */
 function Wing({ corner, gradientId }: { corner: Corner; gradientId: string }) {
   const { d, base, tip } = WINGS[corner];

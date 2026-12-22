@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { KsMark } from "@/lib/ksMark";
 
-// Copy is reused from the site (Hero name and role); colours are the site tokens.
+// Copy is reused from the site (Hero name and role); colors are the site tokens.
 export const alt = "Kabiru Shaibu — Frontend-focused Full-Stack Product Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

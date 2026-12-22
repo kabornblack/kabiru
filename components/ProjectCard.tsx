@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "./data/projectData";
 import { CodeWindow, HostPill } from "./CodeWindow";
-import useCardTilt from "./useCardTilt";
+import Pin3D from "./Pin3D";
 
 type ProjectCardProps = {
   project: Project;
@@ -23,11 +23,9 @@ const IMAGE_SIZES =
  * overlay (.project-source) and is the card's only other control.
  */
 export default function ProjectCard({ project, eager = false }: ProjectCardProps) {
-  const { cellRef, tiltRef } = useCardTilt();
-
   return (
-    <div ref={cellRef} className="project-cell h-full">
-      <div ref={tiltRef} className="project-tilt h-full">
+    <Pin3D label={project.title} className="h-full">
+      <div className="project-tilt h-full">
         <CodeWindow
           title={
             <>
@@ -57,10 +55,20 @@ export default function ProjectCard({ project, eager = false }: ProjectCardProps
               sizes={IMAGE_SIZES}
               className="object-cover object-top"
             />
-            <span aria-hidden="true" className="project-light" />
-            {/* Visual cues only: the link is the title. */}
-            <span aria-hidden="true" className="project-view-pill font-sans">
-              View project
+            {/* Visual cue only: the link is the title. */}
+            <span aria-hidden="true" className="project-open-marker">
+              <svg
+                viewBox="0 0 12 12"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3.5 8.5l5-5M4 3.5h4.5V8" />
+              </svg>
             </span>
             <span aria-hidden="true" className="project-arrow">
               <svg
@@ -103,6 +111,6 @@ export default function ProjectCard({ project, eager = false }: ProjectCardProps
           </ul>
         </CodeWindow>
       </div>
-    </div>
+    </Pin3D>
   );
 }

@@ -29,7 +29,7 @@ function ContactForm() {
 
     try {
       const { default: confetti } = await import("canvas-confetti");
-      // canvas-confetti needs literal colours: gold-400, gold-300, rust-400, cream-100.
+      // canvas-confetti needs literal colors: gold-400, gold-300, rust-400, cream-100.
       const colors = ["#C9A96B", "#D9BE86", "#A84A33", "#F2EADB"];
       confetti({
         particleCount: 120,
@@ -103,12 +103,12 @@ function ContactForm() {
       onSubmit={handleSubmit}
       onFocus={preload}
       aria-busy={loading}
-      className="flex w-full flex-1 flex-col space-y-4 text-left font-sans text-sm"
+      className="flex w-full flex-1 flex-col space-y-3 text-left font-sans text-sm"
       noValidate
     >
       <HoneypotField id="company_website" />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-name" className={labelClass}>
             Name
