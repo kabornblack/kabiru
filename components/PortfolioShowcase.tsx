@@ -9,7 +9,7 @@ import { getFeaturedProjects, projects, type Project } from "./data/projectData"
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
-import { CodeWindow, HostPill, useReveal } from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 const SHOWCASE_COUNT = 4;
@@ -68,10 +68,10 @@ function ViewAll() {
 }
 
 /*
- * Laid out like AI Engineering: heading and paragraph on the left, a primary
- * window on the right with the chip tabs in its title bar, and a second window
- * that overlaps it (elbow connector). Below lg the order is the same as there:
- * heading, primary window, second window.
+ * Laid out like AI Engineering: heading and paragraph on the left with a
+ * secondary block under them (the project details), and one window on the
+ * right with the chip tabs in its title bar (the screenshot). DOM order, and so
+ * tab order and the stacked order below lg: heading, preview window, details.
  */
 export default function HomePortfolioShowcase() {
   const items = showcaseProjects();
@@ -91,16 +91,16 @@ export default function HomePortfolioShowcase() {
         headingId="portfolio-heading"
       />
       <Container className="section-body">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-[var(--gap)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
-          <motion.div {...reveal(0)}>
+          <motion.div className="lg:col-start-1 lg:row-start-1" {...reveal(0)}>
             <p className="display-lede">
               <span className="block text-[var(--gold)]">
                 Real product problems,
               </span>
               <span className="relative block text-[var(--text-primary)]">
                 production architecture.
-                {/* Headline → primary window, centred on the white line's first
+                {/* Headline → preview window, centred on the white line's first
                     row; ends ~14px inside the box because the tilt pulls the
                     window's visible left edge inward. */}
                 <Connector
@@ -118,7 +118,7 @@ export default function HomePortfolioShowcase() {
 
           <StackedConnector />
 
-          <div className="lg:pb-6">
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -131,79 +131,10 @@ export default function HomePortfolioShowcase() {
                     onSelect={setActiveIndex}
                   />
                 }
-                className="code-window--tilted ai-window--primary"
+                className="code-window--tilted ai-window--primary showcase-preview"
               >
-                <div className="space-y-3">
-                  {/* Panes share one grid cell, so the body is always as tall
-                      as the longest project and never resizes between tabs. */}
-                  <div className="code-panes">
-                    {items.map((project, index) => (
-                      <div
-                        key={project.title}
-                        id={chipPanelId(tablistId, index)}
-                        role="tabpanel"
-                        aria-labelledby={chipTabId(tablistId, index)}
-                        data-active={index === activeIndex}
-                        aria-hidden={index !== activeIndex}
-                        className="code-pane flex flex-col gap-2"
-                      >
-                        <Details project={project} />
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="border-t border-[var(--line)] pt-3">
-                    <ViewAll />
-                  </div>
-                </div>
-              </CodeWindow>
-            </motion.div>
-
-            <StackedConnector stagger={1} />
-
-            <motion.div
-              className="code-window-stage relative lg:-mt-3 lg:-ml-8 lg:w-[86%]"
-              {...reveal(0.2)}
-            >
-              {/* Primary window → preview window (elbow off the right edge) */}
-              <Connector
-                variant="elbow-right"
-                stagger={1}
-                className="absolute top-3 left-full"
-              />
-
-              <CodeWindow
-                title={
-                  <>
-                    {/* The card link: the address is the real link and its
-                        ::after covers the whole window (.project-link). */}
-                    <a
-                      href={active.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link flex min-w-0"
-                    >
-                      <HostPill url={active.liveUrl} />
-                      <span className="sr-only">
-                        {" "}
-                        {active.title} live site (opens in a new tab)
-                      </span>
-                    </a>
-                    {active.githubUrl && (
-                      <a
-                        href={active.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${active.title} source on GitHub (opens in a new tab)`}
-                        className="project-source focus-ring hit-target"
-                      >
-                        <FaGithub className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </>
-                }
-                className="code-window--tilted ai-window--secondary showcase-preview"
-              >
+                {/* Panes share one grid cell: the window never resizes between
+                    projects. */}
                 <div className="code-panes">
                   {items.map((project, index) => (
                     <div
@@ -212,7 +143,7 @@ export default function HomePortfolioShowcase() {
                       aria-hidden={index !== activeIndex}
                       className="code-pane"
                     >
-                      <div className="relative aspect-[16/10] max-h-[420px] w-full overflow-hidden bg-[var(--ink-900)]">
+                      <div className="showcase-media relative aspect-[16/10] max-h-[420px] w-full overflow-hidden bg-[var(--ink-900)]">
                         <Image
                           src={project.image}
                           alt={`${project.title} screenshot`}
@@ -221,6 +152,18 @@ export default function HomePortfolioShowcase() {
                           sizes="(min-width: 1280px) 575px, (min-width: 1024px) 50vw, (min-width: 768px) calc(100vw - 120px), calc(100vw - 80px)"
                           className="object-cover object-top"
                         />
+                        {/* The card link: its ::after covers the screenshot only,
+                            so the tabs in the title bar stay clickable. */}
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                        >
+                          <span className="sr-only">
+                            {project.title} live site (opens in a new tab)
+                          </span>
+                        </a>
                         <span aria-hidden="true" className="project-open-marker">
                           <svg
                             viewBox="0 0 12 12"
@@ -256,6 +199,56 @@ export default function HomePortfolioShowcase() {
               </CodeWindow>
             </motion.div>
           </div>
+
+          <StackedConnector stagger={1} />
+
+          <motion.div
+            className="relative lg:col-start-1 lg:row-start-2 lg:mt-10"
+            {...reveal(0.2)}
+          >
+            {/* Lede → details */}
+            <Connector
+              variant="vertical"
+              length={40}
+              stagger={1}
+              className="absolute bottom-full left-8"
+            />
+
+            <div className="card">
+              {/* Panes share one grid cell, so the block is as tall as the
+                  longest project and never jumps between tabs. */}
+              <div className="code-panes">
+                {items.map((project, index) => (
+                  <div
+                    key={project.title}
+                    id={chipPanelId(tablistId, index)}
+                    role="tabpanel"
+                    aria-labelledby={chipTabId(tablistId, index)}
+                    data-active={index === activeIndex}
+                    aria-hidden={index !== activeIndex}
+                    className="code-pane flex flex-col gap-2"
+                  >
+                    <Details project={project} />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--line)] pt-3">
+                <ViewAll />
+                {active.githubUrl && (
+                  <a
+                    href={active.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${active.title} source on GitHub (opens in a new tab)`}
+                    className="project-source focus-ring hit-target"
+                  >
+                    <FaGithub className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </Container>
     </section>

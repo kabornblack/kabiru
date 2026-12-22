@@ -88,7 +88,7 @@ export default function About() {
         headingId="about-heading"
       />
       <Container className="section-body">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-x-[var(--gap)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
           <motion.div className="lg:self-start" {...reveal(0)}>
             <p className="display-lede">

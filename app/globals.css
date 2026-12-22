@@ -1025,6 +1025,15 @@ html[data-stack-open] .photo-stack .ps-sliver {
   --float-delay: -4s;
 }
 
+/* AI Engineering's boundaries window sits in the left column, so it leans the
+   way the other left-hand windows do. */
+.ai-window--boundaries {
+  --tilt-y: 5deg;
+  --tilt-x: 3deg;
+  --float-duration: 12s;
+  --float-delay: -4s;
+}
+
 .design-window--primary {
   --tilt-y: 6deg;
   --tilt-x: 3deg;
@@ -1210,24 +1219,16 @@ html[data-stack-open] .photo-stack .ps-sliver {
   color: var(--gold-400);
 }
 
-/* Home showcase preview window: the same compact chrome as the cards, and the
-   address in its bar is the one link, covering the window. */
+/* Home showcase preview window: chip tabs in the bar like the other windows,
+   and the screenshot is the one link (.showcase-media, see .project-link). */
 .showcase-preview {
   position: relative;
-}
-
-.showcase-preview .code-window-bar {
-  padding-block: 8px;
 }
 
 /* The screenshot runs edge to edge inside the window; the details below lg
    carry their own padding. */
 .showcase-preview .code-window-body {
   padding: 0;
-}
-
-.showcase-preview .host-pill {
-  font-size: 11px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1410,13 +1411,13 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 
   .project-cell[data-pin] .project-open-marker,
-  .showcase-preview:hover .project-open-marker {
+  .showcase-media:hover .project-open-marker {
     opacity: 1;
     transform: scale(1);
   }
 
   .project-cell[data-pin] .project-arrow,
-  .showcase-preview:hover .project-arrow {
+  .showcase-media:hover .project-arrow {
     opacity: 0;
   }
 
@@ -1695,15 +1696,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
       scrollbar-width: thin;
       scrollbar-color: var(--line-strong) transparent;
     }
-  }
-
-  /* A window whose content runs longer than its frame: clipped and faded at
-     the bottom instead of scrolling or stretching the section. */
-  .code-window--tilted.code-window--fade .code-window-body {
-    max-height: var(--code-fade-h, 260px);
-    overflow-y: hidden;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
   }
 
   .card .body-copy {

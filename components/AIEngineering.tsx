@@ -67,33 +67,27 @@ const BOUNDARIES: Boundary[] = [
     comment: "Where AI is trusted",
     key: "ai",
     // NEW
-    value: "drafts, explores options, writes tests and docs, reviews diffs",
+    value: "drafts, options, tests, docs, diff review",
   },
   {
     // NEW
-    comment: "What gates every change before it ships",
+    comment: "What gates every change",
     key: "gates",
     // NEW
     value: "types, tests, linting, code review",
   },
   {
     // NEW
-    comment: "Where a human owns the decision",
+    comment: "Where a human decides",
     key: "human",
     // NEW
-    value: "anything security-sensitive, data-related, architectural or hard to reverse",
+    value: "security, data, architecture, hard-to-reverse calls",
   },
   {
     // NEW
-    comment: "What the model gets to see",
-    key: "context",
-    value: "the right files, constraints and prior decisions — not the whole repo",
-  },
-  {
-    // NEW
-    comment: "What the model gets to do",
-    key: "tools",
-    value: "a small, well-typed set of actions — not open-ended shell access",
+    comment: "What the model sees and does",
+    key: "scope",
+    value: "the right files and a small, typed set of actions",
   },
 ];
 
@@ -135,9 +129,12 @@ export default function AIEngineering() {
         headingId="ai-engineering-heading"
       />
       <Container className="section-body">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-[var(--gap)]">
+        {/* Heading + lede with the boundaries window under them on the left,
+            the ADR window alone on the right. DOM order (and so tab order and
+            the stacked order below lg) is lede, ADR window, boundaries. */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
-          <motion.div {...reveal(0)}>
+          <motion.div className="lg:col-start-1 lg:row-start-1" {...reveal(0)}>
             <p className="display-lede">
               {/* NEW (headline) */}
               <span className="block text-[var(--gold)]">AI-assisted,</span>
@@ -161,7 +158,7 @@ export default function AIEngineering() {
 
           <StackedConnector />
 
-          <div className="lg:pb-6">
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -216,53 +213,54 @@ export default function AIEngineering() {
                 </div>
               </CodeWindow>
             </motion.div>
-
-            <StackedConnector stagger={1} />
-
-            <motion.div
-              className="code-window-stage relative lg:-mt-3 lg:-ml-8 lg:w-[86%]"
-              {...reveal(0.2)}
-            >
-              {/* ADR panel → boundaries panel (elbow off the right edge) */}
-              <Connector
-                variant="elbow-right"
-                stagger={1}
-                className="absolute top-3 left-full"
-              />
-
-              <CodeWindow
-                title="AI Boundaries"
-                className="code-window--tilted code-window--fade ai-window--secondary"
-              >
-                <div>
-                  <span className="text-[var(--gold)]">export const </span>
-                  <span className="text-[var(--text-primary)]">boundaries</span>
-                  <CodePunct> = {"{"}</CodePunct>
-                </div>
-                <div className="space-y-2.5 py-1 pl-4">
-                  {BOUNDARIES.map((boundary) => (
-                    <div key={boundary.key}>
-                      <div className="grid grid-cols-[auto_1fr] gap-x-2">
-                        <span className="text-[var(--gold)]">{"//"}</span>
-                        <span className="text-[var(--text-muted)]">
-                          {boundary.comment}
-                        </span>
-                      </div>
-                      <div className="pl-4 -indent-4">
-                        <span className="text-[var(--text-primary)]">
-                          {boundary.key}
-                        </span>
-                        <CodePunct>: </CodePunct>
-                        <CodeString>{boundary.value}</CodeString>
-                        <CodePunct>,</CodePunct>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <CodePunct>{"};"}</CodePunct>
-              </CodeWindow>
-            </motion.div>
           </div>
+
+          <StackedConnector stagger={1} />
+
+          <motion.div
+            className="code-window-stage relative lg:col-start-1 lg:row-start-2 lg:mt-10"
+            {...reveal(0.2)}
+          >
+            {/* Lede → boundaries window */}
+            <Connector
+              variant="vertical"
+              length={32}
+              stagger={1}
+              className="absolute bottom-full left-8"
+            />
+
+            <CodeWindow
+              title="AI Boundaries"
+              className="code-window--tilted ai-window--boundaries"
+            >
+              <div>
+                <span className="text-[var(--gold)]">export const </span>
+                <span className="text-[var(--text-primary)]">boundaries</span>
+                <CodePunct> = {"{"}</CodePunct>
+              </div>
+              <div className="space-y-2.5 py-1 pl-4">
+                {BOUNDARIES.map((boundary) => (
+                  <div key={boundary.key}>
+                    <div className="grid grid-cols-[auto_1fr] gap-x-2">
+                      <span className="text-[var(--gold)]">{"//"}</span>
+                      <span className="text-[var(--text-muted)]">
+                        {boundary.comment}
+                      </span>
+                    </div>
+                    <div className="pl-4 -indent-4">
+                      <span className="text-[var(--text-primary)]">
+                        {boundary.key}
+                      </span>
+                      <CodePunct>: </CodePunct>
+                      <CodeString>{boundary.value}</CodeString>
+                      <CodePunct>,</CodePunct>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <CodePunct>{"};"}</CodePunct>
+            </CodeWindow>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-2 lg:grid-cols-4">
