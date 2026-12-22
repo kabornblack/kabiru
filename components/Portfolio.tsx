@@ -71,7 +71,7 @@ export default function Portfolio() {
               Across Web3, marketplaces and full-stack applications — built with
               React and TypeScript.
             </p>
-            <p className="mt-2 font-mono text-[13px] text-[var(--text-muted)] md:text-sm">
+            <p className="mt-2 font-sans text-sm text-[var(--text-muted)]">
               {plural(projects.length)}
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function Portfolio() {
                 />
               }
             >
-              <p aria-live="polite" className="text-[var(--text-muted)]">
+              <p aria-live="polite" className="font-sans text-[var(--text-muted)]">
                 showing {plural(visible.length)}
                 {category ? ` in ${category}` : ""}
               </p>

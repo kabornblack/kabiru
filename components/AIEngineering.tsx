@@ -5,12 +5,8 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
-import {
-  CodePunct,
-  CodeString,
-  CodeWindow,
-  useReveal,
-} from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import PlainList, { type PlainItem } from "./PlainList";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 /*
@@ -19,75 +15,91 @@ import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
  * About section's "Engineering Philosophy".
  */
 
-type AdrBlock = { label: string; lines: string[] };
+type AdrBlock = { label: string; items: PlainItem[] };
 
 const ADR: AdrBlock[] = [
   {
     label: "Context",
-    lines: [
-      // NEW
-      "AI can speed up delivery, but it produces plausible output that can be wrong, insecure or hard to maintain.",
-      "Model output and tool input are treated as untrusted until proven otherwise.",
+    items: [
+      {
+        label: "The risk",
+        text: "AI can speed up delivery, but it can produce answers that look right and are wrong, unsafe or hard to maintain.",
+      },
+      {
+        label: "The rule",
+        text: "Anything an AI model produces, or is given, is treated as unchecked until it has been proven right.",
+      },
     ],
   },
   {
     label: "Decision",
-    lines: [
-      "I use AI-assisted development to improve planning, implementation, debugging, and documentation without replacing careful engineering judgement.",
-      "AI proposes, I stay accountable for what ships.",
-      "Deterministic pipelines for anything with a known, repeatable shape; agents reserved for genuinely open-ended tasks.",
+    items: [
+      {
+        label: "Where I use it",
+        text: "I use AI to help with planning, building, debugging and documentation, never in place of careful engineering judgement.",
+      },
+      {
+        label: "Who is accountable",
+        text: "AI suggests; I stay responsible for what ships.",
+      },
+      {
+        label: "Agents or pipelines",
+        text: "Fixed, repeatable steps run as ordinary automated pipelines. AI agents are kept for genuinely open-ended tasks.",
+      },
     ],
   },
   {
     label: "Trade-offs",
-    lines: [
-      // NEW (first clause); the rest is reused
-      "Some speed is spent on review and tests: generated code earns trust through tests, not through how confident it sounds.",
-      // NEW
-      "Reversible decisions are made quickly; hard-to-reverse ones (data, security, architecture) slowly.",
-      "Bigger model vs. faster model, more context vs. lower cost — every choice trades something off.",
+    items: [
+      {
+        label: "What it costs",
+        text: "Some speed goes on review and testing: generated code earns trust through tests, not through how confident it sounds.",
+      },
+      {
+        label: "How fast I decide",
+        text: "Easy-to-undo choices are made quickly. Hard-to-undo ones (data, security, how the system is built) are made slowly.",
+      },
+      {
+        label: "Every choice",
+        text: "A bigger model or a faster one, more context or lower cost: every choice gives something up.",
+      },
     ],
   },
   {
     label: "Consequences",
-    lines: [
-      // NEW
-      "Code the team can reason about, change and operate later.",
-      "I balance delivery speed with security, usability, and long-term maintainability.",
-      "Ship reviewable, revertible increments instead of one giant AI-generated diff.",
+    items: [
+      {
+        label: "The result",
+        text: "Code the team can understand, change and run later.",
+      },
+      {
+        label: "The balance",
+        text: "I weigh delivery speed against security, ease of use and long-term upkeep.",
+      },
+      {
+        label: "How I deliver",
+        text: "I ship small changes that can be reviewed and reverted, not one giant AI-generated change.",
+      },
     ],
   },
 ];
 
-type Boundary = { comment: string; key: string; value: string };
-
-const BOUNDARIES: Boundary[] = [
+const BOUNDARIES: PlainItem[] = [
   {
-    // NEW
-    comment: "Where AI is trusted",
-    key: "ai",
-    // NEW
-    value: "drafts, options, tests, docs, diff review",
+    label: "Trusted with",
+    text: "Drafting, exploring options, writing tests and docs, and reviewing changes.",
   },
   {
-    // NEW
-    comment: "What gates every change",
-    key: "gates",
-    // NEW
-    value: "types, tests, linting, code review",
+    label: "Checked by",
+    text: "Type checks, automated tests, linting and a code review before anything ships.",
   },
   {
-    // NEW
-    comment: "Where a human decides",
-    key: "human",
-    // NEW
-    value: "security, data, architecture, hard-to-reverse calls",
+    label: "Human decides",
+    text: "Anything involving security, data, system design, or choices that are hard to undo.",
   },
   {
-    // NEW
-    comment: "What the model sees and does",
-    key: "scope",
-    value: "the right files and a small, typed set of actions",
+    label: "Model access",
+    text: "The right files and a small set of well-defined actions, nothing open-ended.",
   },
 ];
 
@@ -164,7 +176,7 @@ export default function AIEngineering() {
                 dots={false}
                 title={
                   <ChipTabs
-                    label="Architecture decision record sections"
+                    label="How I use AI, by section"
                     idPrefix={adrId}
                     tabs={ADR.map((block) => block.label)}
                     activeIndex={activeAdr}
@@ -173,43 +185,22 @@ export default function AIEngineering() {
                 }
                 className="code-window--tilted ai-window--primary"
               >
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-[var(--text-primary)]">
-                      <CodePunct># </CodePunct>ADR: AI in the loop
+                {/* Panes share one grid cell, so the body is always as tall
+                    as the longest section and never resizes between tabs. */}
+                <div className="code-panes">
+                  {ADR.map((block, index) => (
+                    <div
+                      key={block.label}
+                      id={chipPanelId(adrId, index)}
+                      role="tabpanel"
+                      aria-labelledby={chipTabId(adrId, index)}
+                      data-active={index === activeAdr}
+                      aria-hidden={index !== activeAdr}
+                      className="code-pane"
+                    >
+                      <PlainList items={block.items} />
                     </div>
-                    <div>
-                      <span className="text-[var(--gold)]">status</span>
-                      <CodePunct>: </CodePunct>
-                      <span className="text-[var(--text-primary)]">accepted</span>
-                    </div>
-                  </div>
-
-                  {/* Panes share one grid cell, so the body is always as tall
-                      as the longest section and never resizes between tabs. */}
-                  <div className="code-panes">
-                    {ADR.map((block, index) => (
-                      <div
-                        key={block.label}
-                        id={chipPanelId(adrId, index)}
-                        role="tabpanel"
-                        aria-labelledby={chipTabId(adrId, index)}
-                        data-active={index === activeAdr}
-                        aria-hidden={index !== activeAdr}
-                        className="code-pane"
-                      >
-                        <div className="text-[var(--gold)]">
-                          <CodePunct>## </CodePunct>
-                          {block.label}
-                        </div>
-                        <div className="mt-1 space-y-1.5 text-[var(--text-primary)] opacity-90">
-                          {block.lines.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  ))}
                 </div>
               </CodeWindow>
             </motion.div>
@@ -233,32 +224,7 @@ export default function AIEngineering() {
               title="AI Boundaries"
               className="code-window--tilted ai-window--boundaries"
             >
-              <div>
-                <span className="text-[var(--gold)]">export const </span>
-                <span className="text-[var(--text-primary)]">boundaries</span>
-                <CodePunct> = {"{"}</CodePunct>
-              </div>
-              <div className="space-y-2.5 py-1 pl-4">
-                {BOUNDARIES.map((boundary) => (
-                  <div key={boundary.key}>
-                    <div className="grid grid-cols-[auto_1fr] gap-x-2">
-                      <span className="text-[var(--gold)]">{"//"}</span>
-                      <span className="text-[var(--text-muted)]">
-                        {boundary.comment}
-                      </span>
-                    </div>
-                    <div className="pl-4 -indent-4">
-                      <span className="text-[var(--text-primary)]">
-                        {boundary.key}
-                      </span>
-                      <CodePunct>: </CodePunct>
-                      <CodeString>{boundary.value}</CodeString>
-                      <CodePunct>,</CodePunct>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <CodePunct>{"};"}</CodePunct>
+              <PlainList items={BOUNDARIES} />
             </CodeWindow>
           </motion.div>
         </div>

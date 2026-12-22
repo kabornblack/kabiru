@@ -62,7 +62,7 @@
   --gap: clamp(20px, 2vw, 28px); /* every layout grid / flex gap */
   --card-pad: clamp(16px, 1.4vw, 22px); /* cards and code panels */
   --intro-gap: clamp(32px, 4vh, 48px); /* intro paragraph → first content row */
-  --code-max-h: 320px; /* code mockups stop setting the row height (lg+) */
+  --code-max-h: 440px; /* safety net only: window bodies hold plain lists now (lg+) */
   /* End of one section to the next section top hairline. Each section
      pads half of it above and below, so the band seam sits midway. */
   --section-gap: clamp(96px, 12vh, 168px);
@@ -817,6 +817,111 @@ html[data-stack-open] .photo-stack .ps-sliver {
   }
 }
 
+/* Plain lists inside the windows (components/PlainList.tsx): a 4px gold square,
+   a label in the label style, then a sentence in the body font. */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  line-height: 1.5;
+}
+
+.plain-item {
+  position: relative;
+  padding-left: 16px;
+}
+
+.plain-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.5px; /* centre of the 11px label's first line */
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+}
+
+.plain-label {
+  display: block;
+}
+
+.plain-text {
+  margin-top: 1px;
+  color: var(--text-muted);
+}
+
+.plain-sub {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.plain-sub > li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.plain-sub > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  opacity: 0.55;
+}
+
+/* Label and a single short value on one line (colour rows). */
+.plain-list--rows {
+  gap: 6px;
+}
+
+.plain-list--rows .plain-item {
+  display: grid;
+  grid-template-columns: var(--plain-label-w, 8.5rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+}
+
+/* Both columns share a 24px first line, so the label sits level with the text
+   and the square lines up with both. */
+.plain-list--rows .plain-label {
+  line-height: 24px;
+}
+
+.plain-list--rows .plain-item::before {
+  top: 10px;
+}
+
+.plain-list--rows .plain-text {
+  margin-top: 0;
+  min-height: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  color: var(--text-primary);
+}
+
+.plain-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
 /* Floating code windows with gold connectors (About, Skills) */
 /* Flat editorial panels: depth from the ink-700 surface and a hairline with
    a hint of gold (where the gold connectors land), no blur shadows. */
@@ -1098,17 +1203,11 @@ html[data-stack-open] .photo-stack .ps-sliver {
   box-shadow: inset 0 0 0 1px var(--palette-secondary);
 }
 
-.design-pass {
-  background: color-mix(in srgb, var(--palette-primary) 18%, transparent);
-  color: var(--palette-primary);
-}
-
 .design-preview-card,
 .design-preview-badge,
 .design-preview-primary,
 .design-preview-secondary,
-.design-preview-bar,
-.design-pass {
+.design-preview-bar {
   transition:
     background-color 200ms var(--ease-premium),
     color 200ms var(--ease-premium),
@@ -1303,7 +1402,10 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .project-cell {
     --pin-label-h: 22px;
     --pin-line-h: 12px;
-    perspective: 1000px;
+    --pin-rx: 25deg;
+    --pin-scale: 0.92;
+    /* Perspective depth: the vendored component uses perspective(1000px). */
+    perspective: var(--pin-perspective, 1000px);
   }
 
   .project-tilt {
@@ -1316,7 +1418,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
   /* data-pin is set by pointer hover only, never by focus. */
   .project-cell[data-pin] .project-tilt {
-    transform: rotateX(25deg) scale(0.92);
+    transform: rotateX(var(--pin-rx)) scale(var(--pin-scale));
   }
 
   /* The shadow is painted once and only its opacity animates. */
@@ -1445,7 +1547,7 @@ html[data-stack-open] .photo-stack .ps-sliver {
   .pin-floor {
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    bottom: var(--pin-floor-b, 8px);
     width: 0;
     height: 0;
     pointer-events: none;

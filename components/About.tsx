@@ -4,42 +4,39 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
-import {
-  CodeArray,
-  CodePunct,
-  CodeString,
-  CodeWindow,
-  useReveal,
-} from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import PlainList, { type PlainItem } from "./PlainList";
 
-type ProfileValue = string | string[];
-
-const PROFILE: [key: string, value: ProfileValue][] = [
-  ["name", "Kabiru Shaibu"],
-  ["role", "Full-stack product engineer"],
-  [
-    "focus",
-    "Reliable, user-friendly software that solves real business problems and remains maintainable as products grow",
-  ],
-  ["builds", ["Customer-facing SaaS products", "Internal operational tools"]],
-  [
-    "stack",
-    ["React", "TypeScript", "Node.js", "PostgreSQL", "Modern cloud technologies"],
-  ],
-  [
-    "recentWork",
-    [
-      "Loyalty infrastructure",
-      "Prediction platforms",
-      "Secure dashboards",
-      "Workflow automation",
-    ],
-  ],
+const PROFILE: PlainItem[] = [
+  { label: "Name", text: "Kabiru Shaibu" },
+  { label: "Role", text: "Full-stack product engineer" },
+  {
+    label: "Focus",
+    text: "Reliable, user-friendly software that solves real business problems and stays easy to maintain as products grow.",
+  },
+  {
+    label: "Builds",
+    text: "Customer-facing software products and internal operational tools.",
+  },
+  {
+    label: "Main tools",
+    text: "React, TypeScript, Node.js, PostgreSQL and modern cloud technologies.",
+  },
+  {
+    label: "Recent work",
+    text: "Customer loyalty systems, prediction platforms, secure dashboards and workflow automation.",
+  },
 ];
 
-const PHILOSOPHY = [
-  "I balance delivery speed with security, usability, and long-term maintainability.",
-  "I use AI-assisted development to improve planning, implementation, debugging, and documentation without replacing careful engineering judgement.",
+const PHILOSOPHY: PlainItem[] = [
+  {
+    label: "The balance",
+    text: "I balance delivery speed with security, ease of use and long-term upkeep.",
+  },
+  {
+    label: "Using AI",
+    text: "I use AI-assisted development to improve planning, building, debugging and documentation, without replacing careful engineering judgement.",
+  },
 ];
 
 const DETAILS = [
@@ -56,27 +53,6 @@ const DETAILS = [
     body: "I do my best work where product thinking meets engineering craft — cross-functional teams, real users, and systems that need to stay reliable as they grow. I enjoy turning ambiguity into shipped, well-structured software.",
   },
 ];
-
-const ProfileLine = ({
-  name,
-  value,
-  last,
-}: {
-  name: string;
-  value: ProfileValue;
-  last: boolean;
-}) => (
-  <div className="pl-4">
-    <span className="text-[var(--gold)]">&quot;{name}&quot;</span>
-    <CodePunct>: </CodePunct>
-    {Array.isArray(value) ? (
-      <CodeArray items={value} />
-    ) : (
-      <CodeString>{value}</CodeString>
-    )}
-    {!last && <CodePunct>,</CodePunct>}
-  </div>
-);
 
 export default function About() {
   const reveal = useReveal();
@@ -119,16 +95,7 @@ export default function About() {
                 title="Profile"
                 className="code-window--tilted about-window--primary"
               >
-                <CodePunct>{"{"}</CodePunct>
-                {PROFILE.map(([name, value], index) => (
-                  <ProfileLine
-                    key={name}
-                    name={name}
-                    value={value}
-                    last={index === PROFILE.length - 1}
-                  />
-                ))}
-                <CodePunct>{"}"}</CodePunct>
+                <PlainList variant="rows" labelWidth="7.5rem" items={PROFILE} />
               </CodeWindow>
             </motion.div>
 
@@ -149,14 +116,7 @@ export default function About() {
                 title="How I Work"
                 className="code-window--tilted about-window--secondary"
               >
-                <div className="space-y-3">
-                  {PHILOSOPHY.map((point) => (
-                    <div key={point} className="grid grid-cols-[auto_1fr] gap-x-2">
-                      <span className="text-[var(--gold)]">{"//"}</span>
-                      <span className="text-[var(--text-muted)]">{point}</span>
-                    </div>
-                  ))}
-                </div>
+                <PlainList items={PHILOSOPHY} />
               </CodeWindow>
             </motion.div>
           </div>

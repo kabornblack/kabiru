@@ -4,29 +4,7 @@ import { ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { hostOf } from "@/lib/url";
 
-/** Shared pieces for the "floating code window" sections (About, Skills). */
-
-export const CodeString = ({ children }: { children: string }) => (
-  <span className="text-[var(--text-primary)]">&quot;{children}&quot;</span>
-);
-
-export const CodePunct = ({ children }: { children: ReactNode }) => (
-  <span className="text-[var(--text-muted)]">{children}</span>
-);
-
-/** Inline array of strings, e.g. ["React", "TypeScript"]. */
-export const CodeArray = ({ items }: { items: string[] }) => (
-  <>
-    <CodePunct>[</CodePunct>
-    {items.map((item, index) => (
-      <span key={item}>
-        <CodeString>{item}</CodeString>
-        {index < items.length - 1 && <CodePunct>, </CodePunct>}
-      </span>
-    ))}
-    <CodePunct>]</CodePunct>
-  </>
-);
+/** Shared pieces for the "floating window" sections. */
 
 /**
  * Dark glass window with a title bar. `title` is either a filename (rendered

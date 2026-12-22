@@ -7,17 +7,9 @@ import SectionHeading from "./SectionHeading";
 import Container from "./Container";
 import Connector, { StackedConnector } from "./Connector";
 import { SOCIAL_LINKS } from "./Socials";
-import {
-  CodePunct,
-  CodeString,
-  CodeWindow,
-  useReveal,
-} from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import PlainList from "./PlainList";
 import { PUBLIC_EMAIL, PUBLIC_EMAIL_MAILTO } from "@/lib/contact";
-
-const Key = ({ children }: { children: string }) => (
-  <span className="text-[var(--gold)]">&quot;{children}&quot;</span>
-);
 
 const linkClass =
   "focus-ring text-[var(--text-primary)] underline decoration-[color-mix(in_srgb,var(--gold)_50%,transparent)] underline-offset-4 transition-colors hover:text-[var(--gold)]";
@@ -113,56 +105,56 @@ function Contact() {
               />
 
               <CodeWindow title="Contact Details">
-                <CodePunct>{"{"}</CodePunct>
-                <div className="space-y-1 pl-4">
-                  <div>
-                    <Key>email</Key>
-                    <CodePunct>: </CodePunct>
-                    <a
-                      href={PUBLIC_EMAIL_MAILTO}
-                      aria-label={`Email Kabiru Shaibu at ${PUBLIC_EMAIL}`}
-                      className={linkClass}
-                    >
-                      &quot;{PUBLIC_EMAIL}&quot;
-                    </a>
-                    <CodePunct>,</CodePunct>
-                    <CopyEmail />
-                  </div>
-                  <div>
-                    <Key>location</Key>
-                    <CodePunct>: </CodePunct>
-                    <CodeString>Tallinn, Estonia</CodeString>
-                    <CodePunct>,</CodePunct>
-                  </div>
-                  <div>
-                    <Key>linkedin</Key>
-                    <CodePunct>: </CodePunct>
-                    <a
-                      href={SOCIAL_LINKS.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Kabiru Shaibu on LinkedIn (opens in a new tab)"
-                      className={linkClass}
-                    >
-                      &quot;in/kabiru-shaibu-a81082164&quot;
-                    </a>
-                    <CodePunct>,</CodePunct>
-                  </div>
-                  <div>
-                    <Key>github</Key>
-                    <CodePunct>: </CodePunct>
-                    <a
-                      href={SOCIAL_LINKS.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Kabiru Shaibu on GitHub (opens in a new tab)"
-                      className={linkClass}
-                    >
-                      &quot;kabornblack&quot;
-                    </a>
-                  </div>
-                </div>
-                <CodePunct>{"}"}</CodePunct>
+                <PlainList
+                  variant="rows"
+                  labelWidth="6rem"
+                  items={[
+                    {
+                      label: "Email",
+                      text: (
+                        <>
+                          <a
+                            href={PUBLIC_EMAIL_MAILTO}
+                            aria-label={`Email Kabiru Shaibu at ${PUBLIC_EMAIL}`}
+                            className={linkClass}
+                          >
+                            {PUBLIC_EMAIL}
+                          </a>
+                          <CopyEmail />
+                        </>
+                      ),
+                    },
+                    { label: "Location", text: "Tallinn, Estonia" },
+                    {
+                      label: "LinkedIn",
+                      text: (
+                        <a
+                          href={SOCIAL_LINKS.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Kabiru Shaibu on LinkedIn (opens in a new tab)"
+                          className={linkClass}
+                        >
+                          in/kabiru-shaibu-a81082164
+                        </a>
+                      ),
+                    },
+                    {
+                      label: "GitHub",
+                      text: (
+                        <a
+                          href={SOCIAL_LINKS.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Kabiru Shaibu on GitHub (opens in a new tab)"
+                          className={linkClass}
+                        >
+                          kabornblack
+                        </a>
+                      ),
+                    },
+                  ]}
+                />
               </CodeWindow>
             </motion.div>
           </div>

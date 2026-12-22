@@ -3,13 +3,8 @@
 import { useId, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Connector, { StackedConnector } from "./Connector";
-import {
-  CodeArray,
-  CodePunct,
-  CodeString,
-  CodeWindow,
-  useReveal,
-} from "./CodeWindow";
+import { CodeWindow, useReveal } from "./CodeWindow";
+import PlainList from "./PlainList";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
 
 export type SkillTier = "core" | "additional";
@@ -41,34 +36,11 @@ export type SkillCategory = {
 const namesOf = (category: SkillCategory, tier: SkillTier) =>
   category.items.filter((item) => item.tier === tier).map((item) => item.name);
 
-const Comment = ({
-  children,
-  bright = false,
-}: {
-  children: string;
-  bright?: boolean;
-}) => (
-  <div className="grid grid-cols-[auto_1fr] gap-x-2">
-    <span className="text-[var(--gold)]">{"//"}</span>
-    <span
-      className={
-        bright ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"
-      }
-    >
-      {children}
-    </span>
-  </div>
-);
-
-const ExportLine = ({ name, items }: { name: string; items: string[] }) => (
-  <div>
-    <span className="text-[var(--gold)]">export const </span>
-    <span className="text-[var(--text-primary)]">{name}</span>
-    <CodePunct> = </CodePunct>
-    <CodeArray items={items} />
-    <CodePunct>;</CodePunct>
-  </div>
-);
+/** "A, B and C" */
+const joinNames = (names: string[]) =>
+  names.length <= 2
+    ? names.join(" and ")
+    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 
 export default function SkillStackShowcase({
   categories,
@@ -116,21 +88,24 @@ export default function SkillStackShowcase({
                   aria-labelledby={chipTabId(tablistId, index)}
                   data-active={isActive}
                   aria-hidden={!isActive}
-                  className="code-pane space-y-4"
+                  className="code-pane"
                 >
-                  <div>
-                    <Comment>Core strengths</Comment>
-                    <ExportLine
-                      name="core"
-                      items={namesOf(category, "core")}
-                    />
-                  </div>
-                  {extras.length > 0 && (
-                    <div>
-                      <Comment>Working knowledge</Comment>
-                      <ExportLine name="workingKnowledge" items={extras} />
-                    </div>
-                  )}
+                  <PlainList
+                    items={[
+                      {
+                        label: "Core strengths",
+                        text: `${joinNames(namesOf(category, "core"))}.`,
+                      },
+                      ...(extras.length > 0
+                        ? [
+                            {
+                              label: "Working knowledge",
+                              text: `${joinNames(extras)}.`,
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
                 </div>
               );
             })}
@@ -161,25 +136,15 @@ export default function SkillStackShowcase({
                 key={category.key}
                 data-active={category.key === activeCategory}
                 aria-hidden={category.key !== activeCategory}
-                className="code-pane space-y-3"
+                className="code-pane"
               >
-                <div>
-                  <Comment>{`Current capability: ${category.title}`}</Comment>
-                  <Comment bright>{category.subtitle}</Comment>
-                </div>
-                <Comment>{category.description}</Comment>
-                <div>
-                  <span className="text-[var(--gold)]">export const </span>
-                  <span className="text-[var(--text-primary)]">focus</span>
-                  <CodePunct> = [</CodePunct>
-                  {category.points.map((point) => (
-                    <div key={point} className="pl-4">
-                      <CodeString>{point}</CodeString>
-                      <CodePunct>,</CodePunct>
-                    </div>
-                  ))}
-                  <CodePunct>];</CodePunct>
-                </div>
+                <PlainList
+                  items={[
+                    { label: category.title, text: category.subtitle },
+                    { label: "Approach", text: category.description },
+                    { label: "In practice", sub: category.points },
+                  ]}
+                />
               </div>
             ))}
           </div>

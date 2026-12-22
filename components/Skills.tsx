@@ -12,13 +12,13 @@ const skillCategories: SkillCategory[] = [
     key: "frontend",
     label: "Frontend",
     title: "Frontend",
-    subtitle: "Accessible interfaces and product-quality UX",
+    subtitle: "Accessible, well-designed interfaces",
     description:
-      "I ship production UIs with React and TypeScript — clear component architecture, accessibility, and performance that holds up beyond demos.",
+      "I build the screens people use, with React and TypeScript: cleanly organised, accessible, and fast enough to hold up in real use, not just in demos.",
     points: [
       "Responsive layouts for desktop, tablet and mobile",
-      "Reusable, typed UI components",
-      "Accessibility and interaction polish",
+      "Reusable interface components that catch mistakes early",
+      "Accessibility, and the small details that make an interface feel right",
     ],
     items: [
       { name: "React", tier: "core" },
@@ -103,13 +103,13 @@ const skillCategories: SkillCategory[] = [
     key: "backend",
     label: "Backend",
     title: "Backend",
-    subtitle: "Secure APIs and product business logic",
+    subtitle: "Secure services behind the product",
     description:
-      "I design backend services, authentication systems, APIs, and business workflows that support secure, production-ready products.",
+      "I design the behind-the-scenes services, sign-in systems and business rules that keep a product secure and ready for real users.",
     points: [
-      "REST API and backend service design",
-      "Authentication, authorization and access control",
-      "Business logic and workflow automation",
+      "Designing the services that apps and websites talk to",
+      "Sign-in, and controlling who can see and do what",
+      "Turning business rules and routine tasks into automated workflows",
     ],
     items: [
       { name: "Node.js", tier: "core" },
@@ -184,13 +184,13 @@ const skillCategories: SkillCategory[] = [
     key: "database",
     label: "Database",
     title: "Database & Cloud",
-    subtitle: "Data modelling, deployment and cloud services",
+    subtitle: "Storing data well and running it in the cloud",
     description:
-      "I work with relational and NoSQL databases, managed backend platforms, containerized deployments, and cloud services that support reliable application delivery.",
+      "I work with several kinds of databases, hosted backend platforms and cloud services, and I package apps so they deploy the same way every time.",
     points: [
-      "PostgreSQL data modelling and SQL",
-      "Managed backend and storage services",
-      "Containerized application deployment",
+      "Planning how data is organised in PostgreSQL, and querying it with SQL",
+      "Hosted backend and file-storage services",
+      "Packaging apps so they run the same everywhere (containers)",
     ],
     items: [
       {
@@ -240,13 +240,13 @@ const skillCategories: SkillCategory[] = [
     key: "ai",
     label: "AI",
     title: "AI & Automation",
-    subtitle: "AI-assisted engineering and workflow automation",
+    subtitle: "Engineering with AI, and automating routine work",
     description:
-      "I use AI throughout product planning, implementation, debugging, documentation, and technical review while keeping architecture and engineering decisions human-led.",
+      "I use AI at every stage (planning, building, debugging, documenting and reviewing) while the important technical decisions stay with people.",
     points: [
-      "AI-assisted planning and implementation",
-      "Structured multi-agent development workflows",
-      "Automation, debugging and documentation",
+      "Using AI to plan and build",
+      "Organised workflows where several AI agents work on a task together",
+      "Automating routine work, fixing bugs and writing documentation",
     ],
     items: [
       {
@@ -295,13 +295,13 @@ const skillCategories: SkillCategory[] = [
     key: "web3",
     label: "Web3",
     title: "Web3",
-    subtitle: "Solana products and wallet-secured experiences",
+    subtitle: "Solana products where a crypto wallet is the login",
     description:
-      "I build Web3 product surfaces around wallet auth, on-chain loyalty mechanics and scalable app architecture — especially on Solana.",
+      "I build Web3 products around wallet sign-in and on-chain loyalty rewards, designed to scale, mostly on Solana.",
     points: [
-      "Secure wallet authentication",
-      "Frontend interaction with blockchain networks",
-      "Product architecture for decentralized apps",
+      "Signing in securely with a crypto wallet",
+      "Connecting web pages to blockchain networks",
+      "Designing the structure of decentralised apps",
     ],
     items: [
       {
@@ -360,13 +360,13 @@ const skillCategories: SkillCategory[] = [
     key: "tools",
     label: "Tools",
     title: "Tools & Workflow",
-    subtitle: "Delivery, collaboration and engineering quality",
+    subtitle: "Shipping work and collaborating well",
     description:
-      "I use modern engineering tools and collaborative practices to take features from planning through implementation, review, deployment, and continuous improvement.",
+      "I use modern tools and team practices to take a feature from planning through building, review and release, and keep improving it afterwards.",
     points: [
-      "Git-based collaboration and code reviews",
-      "CI/CD and deployment workflows",
-      "Documentation and cross-functional delivery",
+      "Working together with Git, including code reviews",
+      "Automatic testing and release of every change (CI/CD)",
+      "Documentation, and delivering across design, product and engineering teams",
     ],
     items: [
       { name: "Git", tier: "core" },

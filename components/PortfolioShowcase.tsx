@@ -47,7 +47,7 @@ function ViewAll() {
   return (
     <Link
       href="/portfolio"
-      className="focus-ring hit-target inline-flex items-center gap-1.5 font-mono text-[13px] text-[var(--cream-70)] transition-colors duration-200 hover:text-[var(--gold-400)]"
+      className="focus-ring hit-target inline-flex items-center gap-1.5 font-sans text-sm text-[var(--cream-70)] transition-colors duration-200 hover:text-[var(--gold-400)]"
     >
       View all {projects.length} projects
       <svg
