@@ -103,12 +103,12 @@ function ContactForm() {
       onSubmit={handleSubmit}
       onFocus={preload}
       aria-busy={loading}
-      className="flex w-full flex-1 flex-col space-y-4 text-left font-sans text-sm"
+      className="flex w-full flex-1 flex-col space-y-3 text-left font-sans text-sm"
       noValidate
     >
       <HoneypotField id="company_website" />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-name" className={labelClass}>
             Name

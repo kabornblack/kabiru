@@ -262,7 +262,7 @@ export default function Design() {
                       />
                       <PlainList
                         variant="rows"
-                        className="mt-4"
+                        className="mt-3"
                         items={TOKENS.map((token) => ({
                           label: TOKEN_LABELS[token],
                           swatch: palette[token],
@@ -275,7 +275,7 @@ export default function Design() {
                       />
                       <div
                         aria-hidden="true"
-                        className="mt-4 h-3 rounded-full"
+                        className="mt-3 h-3 rounded-full"
                         style={{
                           background: `linear-gradient(90deg, ${palette.primary}, ${palette.secondary}, ${palette.accent})`,
                         }}
@@ -303,7 +303,7 @@ export default function Design() {
                 title="Live Preview"
                 className="code-window--tilted design-window--secondary"
               >
-                <div className="design-preview space-y-4">
+                <div className="design-preview space-y-3">
                   <div aria-hidden="true" className="space-y-3">
                     <div className="design-preview-card rounded-[var(--radius-sm)] p-3 font-sans">
                       <div className="flex items-center justify-between gap-2">
@@ -317,7 +317,7 @@ export default function Design() {
                       <p className="mt-1 text-[13px] opacity-85">
                         Label, headline, supporting copy, single action.
                       </p>
-                      <div className="mt-3 flex h-12 items-end gap-1.5">
+                      <div className="mt-2.5 flex h-10 items-end gap-1.5">
                         {BAR_HEIGHTS.map((height, index) => (
                           <span
                             key={index}
@@ -359,7 +359,7 @@ export default function Design() {
           </div>
         </div>
 
-        <div className="grid auto-rows-fr grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-3">
+        <div className="grid auto-rows-fr grid-cols-1 gap-[var(--card-gap,var(--gap))] pt-[var(--intro-gap)] md:grid-cols-3">
           {PRINCIPLES.map((principle, index) => (
             <motion.div key={principle.title} className="card flex h-full flex-col" {...reveal(0.05 * (index % 3))}>
               <h3 className="title-sm">
@@ -383,7 +383,7 @@ export default function Design() {
             </p>
           </motion.div>
 
-          <div className="mt-6 grid auto-rows-fr grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 xl:grid-cols-5">
+          <div className="mt-5 grid auto-rows-fr grid-cols-1 gap-[var(--card-gap,var(--gap))] sm:grid-cols-2 xl:grid-cols-5">
             {DELIVERABLES.map((deliverable, index) => (
               <motion.div key={deliverable.title} className="card flex h-full flex-col" {...reveal(0.05 * index)}>
                 <h4 className="title-sm text-base">

@@ -1944,3 +1944,44 @@ html[data-stack-open] .photo-stack .ps-sliver {
     }
   }
 }
+
+/* ---- Compact scale: Design, AI Engineering, Contact ----
+   Scale only: padding, gaps inside a block, line-height and the size of the
+   sentences in the windows. Nothing here moves a block, changes a column or
+   touches the shared --gap, so connectors and overlaps keep their geometry. */
+:is(#design, #ai-engineering, #contact) {
+  --card-pad: clamp(13px, 1.05vw, 16px);
+  --intro-gap: clamp(24px, 3vh, 36px);
+  --card-gap: clamp(12px, 1.2vw, 16px);
+}
+
+:is(#design, #ai-engineering, #contact) .code-window-bar {
+  padding-block: 7px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list {
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows {
+  gap: 3px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-label {
+  line-height: 22px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-item::before {
+  top: 9px;
+}
+
+:is(#design, #ai-engineering, #contact) .code-window .plain-list--rows .plain-text {
+  min-height: 22px;
+}
+
+:is(#design, #ai-engineering, #contact) .card .body-copy {
+  margin-top: 6px;
+  line-height: 1.5;
+}

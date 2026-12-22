@@ -225,7 +225,7 @@ export default function AIEngineering() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-[var(--card-gap,var(--gap))] pt-[var(--intro-gap)] md:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((value, index) => (
             <motion.div key={value.label} className="card" {...reveal(0.05 * index)}>
               <h3 className="title-sm">
