@@ -1115,13 +1115,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   --float-duration: 10s;
 }
 
-.skills-window--secondary {
-  --tilt-y: 5deg;
-  --tilt-x: 3deg;
-  --float-duration: 12s;
-  --float-delay: -5s;
-}
-
 /* AI Engineering mirrors About's tilt (panels on the right). */
 .ai-window--primary {
   --tilt-y: -6deg;

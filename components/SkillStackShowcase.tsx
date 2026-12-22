@@ -2,7 +2,6 @@
 
 import { useId, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import Connector, { StackedConnector } from "./Connector";
 import { CodeWindow, useReveal } from "./CodeWindow";
 import PlainList from "./PlainList";
 import ChipTabs, { chipPanelId, chipTabId } from "./ChipTabs";
@@ -32,6 +31,9 @@ export type SkillCategory = {
   points: string[];
   items: SkillItem[];
 };
+
+/** Points shown under "In practice"; the data keeps the full list. */
+const IN_PRACTICE_POINTS = 3;
 
 const namesOf = (category: SkillCategory, tier: SkillTier) =>
   category.items.filter((item) => item.tier === tier).map((item) => item.name);
@@ -92,6 +94,7 @@ export default function SkillStackShowcase({
                 >
                   <PlainList
                     items={[
+                      { label: category.title, text: category.subtitle },
                       {
                         label: "Core strengths",
                         text: `${joinNames(namesOf(category, "core"))}.`,
@@ -104,49 +107,15 @@ export default function SkillStackShowcase({
                             },
                           ]
                         : []),
+                      {
+                        label: "In practice",
+                        sub: category.points.slice(0, IN_PRACTICE_POINTS),
+                      },
                     ]}
                   />
                 </div>
               );
             })}
-          </div>
-        </CodeWindow>
-      </motion.div>
-
-      <StackedConnector stagger={1} />
-
-      <motion.div
-        className="code-window-stage relative lg:-mt-3 lg:-mr-8 lg:ml-auto lg:w-[86%]"
-        {...reveal(0.2)}
-      >
-        {/* Main panel → summary panel (elbow off the left edge) */}
-        <Connector
-          variant="elbow-left"
-          stagger={1}
-          className="absolute top-3 right-full"
-        />
-
-        <CodeWindow
-          title="Focus Areas"
-          className="code-window--tilted skills-window--secondary"
-        >
-          <div className="code-panes">
-            {categories.map((category) => (
-              <div
-                key={category.key}
-                data-active={category.key === activeCategory}
-                aria-hidden={category.key !== activeCategory}
-                className="code-pane"
-              >
-                <PlainList
-                  items={[
-                    { label: category.title, text: category.subtitle },
-                    { label: "Approach", text: category.description },
-                    { label: "In practice", sub: category.points },
-                  ]}
-                />
-              </div>
-            ))}
           </div>
         </CodeWindow>
       </motion.div>
