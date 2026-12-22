@@ -831,12 +831,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
   line-height: 1.5;
 }
 
-.plain-list--compact {
-  gap: 8px;
-  font-size: 0.9375rem;
-  line-height: 1.42;
-}
-
 .plain-item {
   position: relative;
   padding-left: 16px;
@@ -1124,15 +1118,6 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
 .ai-window--secondary {
   --tilt-y: -5deg;
-  --tilt-x: 3deg;
-  --float-duration: 12s;
-  --float-delay: -4s;
-}
-
-/* AI Engineering's boundaries window sits in the left column, so it leans the
-   way the other left-hand windows do. */
-.ai-window--boundaries {
-  --tilt-y: 5deg;
   --tilt-x: 3deg;
   --float-duration: 12s;
   --float-delay: -4s;

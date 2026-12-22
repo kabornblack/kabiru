@@ -55,7 +55,7 @@ function Contact() {
         headingId="contact-heading"
       />
       <Container className="section-body">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
           <motion.div
             className="lg:col-start-2 lg:row-start-1 lg:self-start"
@@ -83,82 +83,81 @@ function Contact() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:pb-6">
+          <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
             {/* No tilt on either panel: the main one holds a form. */}
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow title="Send a Message">
                 <ContactForm />
               </CodeWindow>
             </motion.div>
+
+            <StackedConnector stagger={1} />
+
+            <motion.div
+              className="code-window-stage relative lg:-mt-3 lg:-mr-8 lg:ml-auto lg:w-[86%]"
+              {...reveal(0.2)}
+            >
+              {/* Main panel → contact details (elbow off the left edge) */}
+              <Connector
+                variant="elbow-left"
+                stagger={1}
+                className="absolute top-3 right-full"
+              />
+
+              <CodeWindow title="Contact Details">
+                <PlainList
+                  variant="rows"
+                  labelWidth="6rem"
+                  items={[
+                    {
+                      label: "Email",
+                      text: (
+                        <>
+                          <a
+                            href={PUBLIC_EMAIL_MAILTO}
+                            aria-label={`Email Kabiru Shaibu at ${PUBLIC_EMAIL}`}
+                            className={linkClass}
+                          >
+                            {PUBLIC_EMAIL}
+                          </a>
+                          <CopyEmail />
+                        </>
+                      ),
+                    },
+                    { label: "Location", text: "Tallinn, Estonia" },
+                    {
+                      label: "LinkedIn",
+                      text: (
+                        <a
+                          href={SOCIAL_LINKS.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Kabiru Shaibu on LinkedIn (opens in a new tab)"
+                          className={linkClass}
+                        >
+                          in/kabiru-shaibu-a81082164
+                        </a>
+                      ),
+                    },
+                    {
+                      label: "GitHub",
+                      text: (
+                        <a
+                          href={SOCIAL_LINKS.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Kabiru Shaibu on GitHub (opens in a new tab)"
+                          className={linkClass}
+                        >
+                          kabornblack
+                        </a>
+                      ),
+                    },
+                  ]}
+                />
+              </CodeWindow>
+            </motion.div>
           </div>
-
-        <StackedConnector stagger={1} />
-
-        <motion.div
-          className="code-window-stage relative lg:col-start-2 lg:row-start-2 lg:mt-10 lg:self-start"
-          {...reveal(0.2)}
-        >
-          {/* Lede → contact details */}
-          <Connector
-            variant="vertical"
-            length={40}
-            stagger={1}
-            className="absolute bottom-full left-8"
-          />
-
-          <CodeWindow title="Contact Details">
-            <PlainList
-              variant="rows"
-              labelWidth="5rem"
-              items={[
-                {
-                  label: "Email",
-                  text: (
-                    <>
-                      <a
-                        href={PUBLIC_EMAIL_MAILTO}
-                        aria-label={`Email Kabiru Shaibu at ${PUBLIC_EMAIL}`}
-                        className={linkClass}
-                      >
-                        {PUBLIC_EMAIL}
-                      </a>
-                      <CopyEmail />
-                    </>
-                  ),
-                },
-                { label: "Location", text: "Tallinn, Estonia" },
-                {
-                  label: "LinkedIn",
-                  text: (
-                    <a
-                      href={SOCIAL_LINKS.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Kabiru Shaibu on LinkedIn (opens in a new tab)"
-                      className={`${linkClass} block min-w-0 max-w-full truncate`}
-                    >
-                      in/kabiru-shaibu-a81082164
-                    </a>
-                  ),
-                },
-                {
-                  label: "GitHub",
-                  text: (
-                    <a
-                      href={SOCIAL_LINKS.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Kabiru Shaibu on GitHub (opens in a new tab)"
-                      className={linkClass}
-                    >
-                      kabornblack
-                    </a>
-                  ),
-                },
-              ]}
-            />
-          </CodeWindow>
-        </motion.div>
         </div>
       </Container>
     </section>

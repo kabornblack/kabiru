@@ -141,12 +141,9 @@ export default function AIEngineering() {
         headingId="ai-engineering-heading"
       />
       <Container className="section-body">
-        {/* Heading + lede with the boundaries window under them on the left,
-            the ADR window alone on the right. DOM order (and so tab order and
-            the stacked order below lg) is lede, ADR window, boundaries. */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
-          <motion.div className="lg:col-start-1 lg:row-start-1" {...reveal(0)}>
+          <motion.div {...reveal(0)}>
             <p className="display-lede">
               {/* NEW (headline) */}
               <span className="block text-[var(--gold)]">AI-assisted,</span>
@@ -170,7 +167,7 @@ export default function AIEngineering() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pb-6">
+          <div className="lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -204,29 +201,28 @@ export default function AIEngineering() {
                 </div>
               </CodeWindow>
             </motion.div>
-          </div>
 
-          <StackedConnector stagger={1} />
+            <StackedConnector stagger={1} />
 
-          <motion.div
-            className="code-window-stage relative lg:col-start-1 lg:row-start-2 lg:mt-10"
-            {...reveal(0.2)}
-          >
-            {/* Lede → boundaries window */}
-            <Connector
-              variant="vertical"
-              length={32}
-              stagger={1}
-              className="absolute bottom-full left-8"
-            />
-
-            <CodeWindow
-              title="AI Boundaries"
-              className="code-window--tilted ai-window--boundaries"
+            <motion.div
+              className="code-window-stage relative lg:-mt-3 lg:-ml-8 lg:w-[86%]"
+              {...reveal(0.2)}
             >
-              <PlainList items={BOUNDARIES} />
-            </CodeWindow>
-          </motion.div>
+              {/* ADR panel → boundaries panel (elbow off the right edge) */}
+              <Connector
+                variant="elbow-right"
+                stagger={1}
+                className="absolute top-3 left-full"
+              />
+
+              <CodeWindow
+                title="AI Boundaries"
+                className="code-window--tilted ai-window--secondary"
+              >
+                <PlainList items={BOUNDARIES} />
+              </CodeWindow>
+            </motion.div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-2 lg:grid-cols-4">

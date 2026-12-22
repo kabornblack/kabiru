@@ -210,7 +210,7 @@ export default function Design() {
       <SectionHeading text="Design" headingId="design-heading" />
       <Container className="section-body">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-[var(--gap)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-[var(--gap)]">
           {/* Top-aligned, a little below the panel's top edge. */}
           <motion.div
             className="lg:col-start-2 lg:row-start-1 lg:self-start"
@@ -239,7 +239,7 @@ export default function Design() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:pb-6">
+          <div className="lg:col-start-1 lg:row-start-1 lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -357,40 +357,44 @@ export default function Design() {
               </CodeWindow>
             </motion.div>
           </div>
-          {/* The six principles sit under the lede as a plain title-and-sentence
-              list, in the column the palette window leaves free. */}
-          <motion.div
-            className="mt-10 lg:col-start-2 lg:row-start-2 lg:mt-6 lg:self-start"
-            {...reveal(0.15)}
-          >
-            <PlainList
-              className="plain-list--compact"
-              items={PRINCIPLES.map((principle) => ({
-                label: principle.title,
-                text: principle.description,
-              }))}
-            />
-          </motion.div>
+        </div>
+
+        <div className="grid auto-rows-fr grid-cols-1 gap-[var(--gap)] pt-[var(--intro-gap)] md:grid-cols-3">
+          {PRINCIPLES.map((principle, index) => (
+            <motion.div key={principle.title} className="card flex h-full flex-col" {...reveal(0.05 * (index % 3))}>
+              <h3 className="title-sm">
+                {principle.title}
+              </h3>
+              <p className="body-copy mt-2">
+                {principle.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
 
         <div className="pt-[var(--intro-gap)]">
-          <motion.div className="border-t border-[var(--line)] pt-5" {...reveal(0)}>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h3 className="title-sm">What I Design</h3>
-              <p className="body-copy max-w-none">
-                The same six principles, applied to the assets a brand or launch
-                actually needs.
-              </p>
-            </div>
-            <ul className="mt-4 grid grid-cols-1 gap-x-[var(--gap)] gap-y-4 sm:grid-cols-2 xl:grid-cols-5">
-              {DELIVERABLES.map((deliverable) => (
-                <li key={deliverable.title} className="border-l border-[var(--line)] pl-4">
-                  <h4 className="title-sm text-base">{deliverable.title}</h4>
-                  <p className="body-copy mt-1 text-sm">{deliverable.description}</p>
-                </li>
-              ))}
-            </ul>
+          <motion.div {...reveal(0)}>
+            <h3 className="title-sm">
+              What I Design
+            </h3>
+            <p className="body-copy mt-3 max-w-2xl">
+              The same six principles, applied to the assets a brand or launch
+              actually needs.
+            </p>
           </motion.div>
+
+          <div className="mt-6 grid auto-rows-fr grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 xl:grid-cols-5">
+            {DELIVERABLES.map((deliverable, index) => (
+              <motion.div key={deliverable.title} className="card flex h-full flex-col" {...reveal(0.05 * index)}>
+                <h4 className="title-sm text-base">
+                  {deliverable.title}
+                </h4>
+                <p className="body-copy mt-2">
+                  {deliverable.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
