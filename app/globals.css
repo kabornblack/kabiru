@@ -1487,8 +1487,9 @@ html[data-stack-open] .photo-stack .ps-sliver {
 
   /* Open marker: a child of the tilted card (or the showcase window), so it
      lies on the slanted plane. Replaces the corner arrow while the pin or a
-     pointer hover is active; keyboard focus never shows it. The dark outline
-     keeps it visible on light screenshots, the fill on dark ones. */
+     pointer hover is active; keyboard focus never shows it. A dark disc with
+     a light ring and a light arrow reads on any screenshot, like a video
+     play button. */
   .project-open-marker {
     position: absolute;
     inset: 0;
@@ -1498,12 +1499,12 @@ html[data-stack-open] .photo-stack .ps-sliver {
     height: 56px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(23 27 18 / 0.5);
+    border: 1px solid rgb(242 234 219 / 0.45);
     border-radius: 50%;
-    background: rgb(242 234 219 / 0.18);
+    background: rgb(23 27 18 / 0.55);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
-    color: rgb(242 234 219 / 0.6);
+    color: rgb(242 234 219 / 0.9);
     opacity: 0;
     transform: scale(0.85);
     pointer-events: none;
