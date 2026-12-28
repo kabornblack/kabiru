@@ -77,7 +77,7 @@ export default function About() {
                 <Connector
                   variant="horizontal"
                   length={40}
-                  className="absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
+                  className="lede-connector lede-connector--card-last absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
                 />
               </span>
             </p>
@@ -89,11 +89,11 @@ export default function About() {
 
           <StackedConnector />
 
-          <div className="lg:pb-6">
+          <div className="tilt-group lg:pb-6">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 title="Profile"
-                className="code-window--tilted about-window--primary"
+                className="code-window--tilted tilt [--tilt-y:-6deg] [--tilt-x:3deg]"
               >
                 <PlainList variant="rows" labelWidth="7.5rem" items={PROFILE} />
               </CodeWindow>
@@ -114,7 +114,7 @@ export default function About() {
 
               <CodeWindow
                 title="How I Work"
-                className="code-window--tilted about-window--secondary"
+                className="code-window--tilted tilt [--tilt-y:-5deg] [--tilt-x:3deg] [--float-duration:11s] [--float-delay:-4s]"
               >
                 <PlainList items={PHILOSOPHY} />
               </CodeWindow>

@@ -106,7 +106,7 @@ export default function HomePortfolioShowcase() {
                 <Connector
                   variant="horizontal"
                   length={40}
-                  className="absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
+                  className="lede-connector lede-connector--card-last absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
                 />
               </span>
             </p>
@@ -131,7 +131,7 @@ export default function HomePortfolioShowcase() {
                     onSelect={setActiveIndex}
                   />
                 }
-                className="code-window--tilted ai-window--primary showcase-preview"
+                className="code-window--tilted tilt [--tilt-y:-7deg] [--tilt-x:4.5deg] showcase-preview"
               >
                 {/* Panes share one grid cell: the window never resizes between
                     projects. */}

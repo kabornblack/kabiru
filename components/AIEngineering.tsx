@@ -155,7 +155,7 @@ export default function AIEngineering() {
                 <Connector
                   variant="horizontal"
                   length={40}
-                  className="absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
+                  className="lede-connector lede-connector--card-last absolute top-[var(--lede-row-center)] left-full -translate-y-1/2"
                 />
               </span>
             </p>
@@ -167,7 +167,7 @@ export default function AIEngineering() {
 
           <StackedConnector />
 
-          <div>
+          <div className="tilt-group">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
@@ -180,7 +180,7 @@ export default function AIEngineering() {
                     onSelect={setActiveAdr}
                   />
                 }
-                className="code-window--tilted ai-window--primary"
+                className="code-window--tilted tilt [--tilt-y:-6deg] [--tilt-x:3deg]"
               >
                 {/* Panes share one grid cell, so the body is always as tall
                     as the longest section and never resizes between tabs. */}
@@ -217,7 +217,7 @@ export default function AIEngineering() {
 
               <CodeWindow
                 title="AI Boundaries"
-                className="code-window--tilted ai-window--secondary"
+                className="code-window--tilted tilt [--tilt-y:-5deg] [--tilt-x:3deg] [--float-duration:12s] [--float-delay:-4s]"
               >
                 <PlainList items={BOUNDARIES} />
               </CodeWindow>
