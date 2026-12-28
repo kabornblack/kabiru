@@ -476,7 +476,7 @@ export default function Skills() {
                   variant="horizontal"
                   length={40}
                   ghostFrom="end"
-                  className="absolute top-[var(--lede-row-center)] right-full -translate-y-1/2"
+                  className="lede-connector lede-connector--card-first absolute top-[var(--lede-row-center)] right-full -translate-y-1/2"
                 />
               </span>
             </p>

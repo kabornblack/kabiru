@@ -75,7 +75,7 @@ export default function SkillStackShowcase({
         <CodeWindow
           dots={false}
           title={tabs}
-          className="code-window--tilted skills-window--primary"
+          className="code-window--tilted tilt [--tilt-y:6deg] [--tilt-x:3deg]"
         >
           <div className="code-panes">
             {categories.map((category, index) => {

@@ -227,7 +227,7 @@ export default function Design() {
                   variant="horizontal"
                   length={40}
                   ghostFrom="end"
-                  className="absolute top-[var(--lede-row-center)] right-full -translate-y-1/2"
+                  className="lede-connector lede-connector--card-first absolute top-[var(--lede-row-center)] right-full -translate-y-1/2"
                 />
               </span>
             </p>
@@ -239,12 +239,12 @@ export default function Design() {
 
           <StackedConnector />
 
-          <div className="lg:col-start-1 lg:row-start-1">
+          <div className="tilt-group lg:col-start-1 lg:row-start-1">
             <motion.div className="code-window-stage relative" {...reveal(0.1)}>
               <CodeWindow
                 dots={false}
                 title={tabs}
-                className="code-window--tilted design-window--primary"
+                className="code-window--tilted tilt [--tilt-y:6deg] [--tilt-x:3deg]"
               >
                 <div className="code-panes">
                   {PALETTES.map((palette, index) => (
@@ -301,7 +301,7 @@ export default function Design() {
 
               <CodeWindow
                 title="Live Preview"
-                className="code-window--tilted design-window--secondary"
+                className="code-window--tilted tilt [--tilt-y:5deg] [--tilt-x:3deg] [--float-duration:12s] [--float-delay:-5s]"
               >
                 <div className="design-preview space-y-3">
                   <div aria-hidden="true" className="space-y-3">

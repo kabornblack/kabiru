@@ -883,58 +883,13 @@ main[tabindex="-1"]:focus {
   opacity: 0;
 }
 
-/* Tilt angles per window; mirrored sections flip the rotateY sign. */
-.about-window--primary {
-  --tilt-y: -6deg;
-  --tilt-x: 3deg;
-  --float-duration: 10s;
-}
-
-.about-window--secondary {
-  --tilt-y: -5deg;
-  --tilt-x: 3deg;
-  --float-duration: 11s;
-  --float-delay: -4s;
-}
-
-.skills-window--primary {
-  --tilt-y: 6deg;
-  --tilt-x: 3deg;
-  --float-duration: 10s;
-}
-
-/* AI Engineering mirrors About's tilt (panels on the right). */
-.ai-window--primary {
-  --tilt-y: -6deg;
-  --tilt-x: 3deg;
-  --float-duration: 10s;
-}
-
-.ai-window--secondary {
-  --tilt-y: -5deg;
-  --tilt-x: 3deg;
-  --float-duration: 12s;
-  --float-delay: -4s;
-}
-
-.design-window--primary {
-  --tilt-y: 6deg;
-  --tilt-x: 3deg;
-  --float-duration: 10s;
-}
-
-.design-window--secondary {
-  --tilt-y: 5deg;
-  --tilt-x: 3deg;
-  --float-duration: 12s;
-  --float-delay: -5s;
-}
-
 /* Design section: glow, nodes and the live preview follow the active palette.
    The --palette-* variables are set on the section only, so nothing leaks out. */
 .design-section .code-window {
   border-color: color-mix(in srgb, var(--palette-primary) 50%, transparent);
-  transition: border-color 200ms var(--ease-premium);
+  transition:
+    border-color 200ms var(--ease-premium),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .design-section .code-connector circle {
@@ -993,14 +948,42 @@ main[tabindex="-1"]:focus {
     background 200ms var(--ease-premium);
 }
 
-/* Static 3D tilt on desktop only; stacked panels stay flat. */
-@media (min-width: 1024px) {
-  .code-window-stage {
-    perspective: 1400px;
-  }
+/* ---- Hover tilt ----
+   Cards are flat and upright at rest and tip into 3D only under a precise
+   pointer. Angles come from per-element custom properties (--tilt-y/-x/-z,
+   --tilt-lift, --tilt-persp), so each section keeps its own. A cluster of
+   overlapping cards puts .tilt-group on the wrapper and every .tilt inside
+   tips together. Only transform changes; nothing reflows. */
+.tilt {
+  transform: none;
+  transition:
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms ease,
+    border-color 550ms ease;
+  transform-style: preserve-3d;
+}
 
-  .code-window--tilted {
-    transform: rotateY(var(--tilt-y)) rotateX(var(--tilt-x));
+@media (hover: hover) and (pointer: fine) {
+  .tilt:hover,
+  .tilt-group:hover .tilt {
+    transform: perspective(var(--tilt-persp, 1200px)) rotateY(var(--tilt-y, 0deg))
+      rotateX(var(--tilt-x, 0deg)) rotate(var(--tilt-z, 0deg))
+      translateZ(var(--tilt-lift, 0px));
+    will-change: transform;
+  }
+}
+
+/* Idle float: the same 4px bob as before, on the individual `translate`
+   property, so it composes with the hover tilt (which writes `transform`)
+   instead of competing with it. It runs at rest and while tilted, from lg up,
+   and not under reduced motion. */
+@keyframes code-window-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
   }
 }
 
@@ -1011,13 +994,67 @@ main[tabindex="-1"]:focus {
   }
 }
 
-@keyframes code-window-float {
-  0%,
-  100% {
-    transform: rotateY(var(--tilt-y)) rotateX(var(--tilt-x)) translateY(0);
+/* The floating windows tilt at 1400px depth, and only from lg up (stacked
+   panels below that never tilted). */
+.code-window--tilted {
+  --tilt-persp: 1400px;
+}
+
+@media (max-width: 1023px) {
+  .code-window--tilted:hover,
+  .tilt-group:hover .code-window--tilted {
+    transform: none;
+    will-change: auto;
   }
-  50% {
-    transform: rotateY(var(--tilt-y)) rotateX(var(--tilt-x)) translateY(-4px);
+}
+
+/* Lede connectors: at rest the card-side end dot sits ON the card's edge, the
+   way the elbow connectors' end nodes do (centre on the edge, half hidden by
+   the card). The line itself is untouched; only that dot's cx moves, 9px back
+   from where it sits under a tilt. While the cluster (or the single window)
+   is hovered the dot goes to its full-length position on the same curve and
+   duration as the tilt, so the hover look is exactly what it was. The
+   trigger is :has() on the section, which stays true across the gap between
+   two windows, so nothing re-animates as the pointer crosses them. */
+.lede-connector--card-last .code-connector circle:last-of-type {
+  cx: 28px;
+}
+
+.lede-connector--card-first .code-connector circle:first-of-type {
+  cx: 12px;
+}
+
+.lede-connector .code-connector circle {
+  transition:
+    cx 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 200ms var(--ease-premium);
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  section:has(.tilt:hover, .tilt-group:hover) .lede-connector--card-last .code-connector circle:last-of-type {
+    cx: 37px;
+  }
+
+  section:has(.tilt:hover, .tilt-group:hover) .lede-connector--card-first .code-connector circle:first-of-type {
+    cx: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lede-connector .code-connector circle {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transition: none;
+  }
+
+  .tilt:hover,
+  .tilt-group:hover .tilt {
+    transform: none;
+    will-change: auto;
   }
 }
 
@@ -1360,34 +1397,6 @@ main[tabindex="-1"]:focus {
     border: 1px solid color-mix(in srgb, var(--gold-400) 45%, transparent);
     border-radius: 50%;
     background: color-mix(in srgb, var(--gold-400) 6%, transparent);
-  }
-}
-
-/* Showcase window: a touch more tilt under the pointer. Only the angles
-   change, so the layout box, the overlap offset and the connectors stay put.
-   Registered so the angles interpolate (the float animation reads them). */
-@property --tilt-y {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --tilt-x {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .showcase-preview {
-    transition:
-      --tilt-y 400ms var(--ease-premium),
-      --tilt-x 400ms var(--ease-premium);
-  }
-
-  .showcase-preview:hover {
-    --tilt-y: -7deg;
-    --tilt-x: 4.5deg;
   }
 }
 
