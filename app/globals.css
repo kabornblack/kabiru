@@ -379,15 +379,18 @@ main[tabindex="-1"]:focus {
 /* ---- Hero drum slot ----
    Holds the drum in exactly the footprint the old photo stack had, so nothing
    around it moves: the old lead photo's height (same clamp, same cap by screen
-   height, same fit against the row width) with a 220px floor for the drum's
-   own square, and the same 1.25rem below. The drum sits centred in it. */
+   height, same fit against the row width) with a floor for the drum's
+   own square (220px at full size), and the same 1.25rem below. The drum sits centred in it. */
 .hero-drum-slot {
   container-type: inline-size;
   display: grid;
   align-content: center;
   width: 100%;
   margin-bottom: 1.25rem;
-  height: max(220px, min(30cqw, 220px));
+  /* Height comes from the drum itself (its square is clamp(140px, 48cqw, 214px), so
+     220px wherever it is full size), so phones reserve only what the smaller drum uses.
+     The desktop rule below keeps the old photo-stack footprint. */
+  height: auto;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

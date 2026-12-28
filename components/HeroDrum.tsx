@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export type DrumImage = {
   src: string;
@@ -12,7 +12,10 @@ export type DrumImage = {
 
 export type HeroDrumProps = {
   images: DrumImage[];
-  /** Edge length of each face in px. */
+  /** Largest edge length of each face in px. The rendered edge is
+   *  clamp(140, 0.48 * the width of the nearest size container, size), so it shrinks
+   *  on narrow screens. Put the drum in an element with `container-type: inline-size`
+   *  (the hero slot does); with none, cqw falls back to the viewport width. */
   size?: number;
   /** Degrees between faces while the drum is still an arc. */
   spread?: number;
@@ -64,6 +67,9 @@ export default function HeroDrum({
   const reduced = useRef(false);
   const touchClose = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Rendered edge length. CSS sizes the faces (so the first paint is already right
+  // and nothing jumps after hydration); this mirrors it for the geometry maths.
+  const [px, setPx] = useState(size);
   const [active, setActive] = useState(home);
   const [open, setOpen] = useState(false);
 
@@ -73,7 +79,7 @@ export default function HeroDrum({
   // ---- geometry ----------------------------------------------------------
   const isWrap = n * spread >= 350;
   const step = isWrap ? 360 / n : spread;
-  const minRadius = size / 2 / Math.tan((step * Math.PI) / 360);
+  const minRadius = px / 2 / Math.tan((step * Math.PI) / 360);
   const R = Math.max(radius, minRadius * 1.02);
 
   const wrapD = useCallback(
@@ -218,6 +224,20 @@ export default function HeroDrum({
     [isWrap, n, step, gain, limit, run],
   );
 
+  // Read the CSS-driven face size back before paint and whenever the stage resizes.
+  useLayoutEffect(() => {
+    const card = cardRefs.current[home];
+    if (!card) return;
+    const read = () => {
+      const w = card.offsetWidth;
+      if (w > 0) setPx((prev) => (prev === w ? prev : w));
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(card);
+    return () => ro.disconnect();
+  }, [home]);
+
   useEffect(() => {
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     draw();
@@ -286,6 +306,13 @@ export default function HeroDrum({
   };
 
   const caption = images[active]?.caption;
+  const hasCaption = showCaption && images.some((im) => !!im.caption);
+  const hasRow = showDots || hasCaption;
+
+  // CSS-driven face size: no JS needed for the first paint.
+  const faceCss = `clamp(140px, 48cqw, ${size}px)`;
+  // Room below the scene only for what is rendered: mt-7 (28) + dots (5) + gap-3 (12) + caption line (14).
+  const rowReserve = hasRow ? 28 + (showDots ? 5 : 0) + (showDots && hasCaption ? 12 : 0) + (hasCaption ? 14 : 0) : 0;
 
   return (
     <div
@@ -307,12 +334,12 @@ export default function HeroDrum({
       onFocus={openUp}
       onBlur={closeDown}
       onKeyDown={onKeyDown}
-      style={{ minHeight: size + 120 }}
+      style={{ minHeight: `calc(${faceCss} + 6px + ${rowReserve}px)` }}
     >
       <div
         ref={sceneRef}
         className="relative [transform-style:preserve-3d]"
-        style={{ perspective: `${perspective}px`, width: size + 6, height: size + 6 }}
+        style={{ perspective: `${perspective}px`, width: `calc(${faceCss} + 6px)`, height: `calc(${faceCss} + 6px)` }}
       >
         <div ref={ringRef} className="absolute inset-0 [transform-style:preserve-3d]">
           {images.map((img, i) => (
@@ -324,10 +351,10 @@ export default function HeroDrum({
               data-lead="false"
               className="group absolute left-1/2 top-1/2 overflow-hidden rounded-[4px] border border-[rgba(217,182,92,0.18)] bg-[#0e130c] shadow-[0_20px_55px_rgba(0,0,0,0.6)] [backface-visibility:hidden] data-[lead=true]:border-[rgba(217,182,92,0.6)]"
               style={{
-                width: size,
-                height: size,
-                marginTop: -size / 2,
-                marginLeft: -size / 2,
+                width: faceCss,
+                height: faceCss,
+                marginTop: `calc(${faceCss} / -2)`,
+                marginLeft: `calc(${faceCss} / -2)`,
                 // Server markup shows only the home face; draw() takes over from here.
                 opacity: i === home ? 1 : 0,
               }}
@@ -352,7 +379,7 @@ export default function HeroDrum({
         </div>
       </div>
 
-      {(showDots || showCaption) && (
+      {hasRow && (
         <div
           className={`pointer-events-none mt-7 flex flex-col items-center gap-3 transition-opacity duration-300 ${
             open ? 'opacity-100' : 'opacity-0'
