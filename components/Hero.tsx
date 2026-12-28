@@ -24,7 +24,7 @@ import {
 } from "react-icons/si";
 import ScrambleText from "./ScrambleText";
 import Container from "./Container";
-import HeroPhotoStack from "./HeroPhotoStack";
+import HeroDrum from "@/components/HeroDrum";
 
 const techStack = [
   { icon: SiReact, name: "React" },
@@ -144,12 +144,48 @@ export function Hero() {
           </div>
 
           {/* The visible name is gone, so the h1 stays for the outline and
-              assistive tech; the photo stack sits right after it. */}
+              assistive tech; the portrait drum sits right after it. */}
           <h1 id="home-heading" className="sr-only">
             Kabiru Shaibu
           </h1>
 
-          <HeroPhotoStack />
+          {/* The slot keeps the old photo stack's footprint (see .hero-drum-slot),
+              and is the zone the grid spotlight stays out of, as the stack was.
+              The drum's dots/caption row is off and its min-height released so
+              it adds nothing beyond the portrait square. */}
+          <div
+            className="hero-drum-slot hero-enter"
+            style={{ animationDelay: "70ms" }}
+            data-no-spotlight=""
+          >
+            <HeroDrum
+              className="min-h-0!"
+              showDots={false}
+              showCaption={false}
+              images={[
+                {
+                  src: "/kabiru1.jpg",
+                  alt: "Kabiru Shaibu in a white cap and navy bomber jacket, smiling with a hand at his chin, seated at an outdoor table with a glass of red wine and a phone in front of a polished steel wall",
+                },
+                {
+                  src: "/kabiru.webp",
+                  alt: "Front-facing portrait of Kabiru Shaibu, bearded, wearing a black cap with a gold crown and skull emblem and a black hoodie, against a dark blue backdrop",
+                },
+                {
+                  src: "/kabiru2.jpg",
+                  alt: "Close-up of Kabiru Shaibu in black-framed glasses and a white shirt with a small blue pattern, in front of a colorful abstract painting",
+                },
+              ]}
+              size={214}
+              spread={52}
+              radius={260}
+              perspective={1150}
+              blur={2.4}
+              dim={0.45}
+              gain={0.85}
+              stiffness={170}
+            />
+          </div>
 
           <p
             className="slide-in mx-auto max-w-2xl text-base leading-snug font-medium text-[var(--text-primary)] md:text-xl md:leading-snug"
