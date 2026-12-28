@@ -80,7 +80,13 @@ export default function HeroDrum({
   const isWrap = n * spread >= 350;
   const step = isWrap ? 360 / n : spread;
   const minRadius = px / 2 / Math.tan((step * Math.PI) / 360);
-  const R = Math.max(radius, minRadius * 1.02);
+  // Scale the requested radius with the rendered face so the fan keeps its proportions on
+  // narrow screens. Within 1px of the size prop (sub-pixel layout) the radius prop is used
+  // verbatim, so full-size layouts never drift off it.
+  const R =
+    Math.abs(px - size) <= 1
+      ? Math.max(radius, minRadius * 1.02)
+      : Math.max((radius * px) / size, minRadius * 1.02);
 
   const wrapD = useCallback(
     (d: number) => {
