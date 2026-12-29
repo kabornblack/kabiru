@@ -168,6 +168,14 @@ export function Hero() {
                   alt: "Kabiru Shaibu in a white cap and navy bomber jacket, smiling with a hand at his chin, seated at an outdoor table with a glass of red wine and a phone in front of a polished steel wall",
                 },
                 {
+                  src: "/kabiru2.jpg",
+                  alt: "Close-up of Kabiru Shaibu in black-framed glasses and a white shirt with a small blue pattern, in front of a colorful abstract painting",
+                },
+                {
+                  src: "/kabiru1.jpg",
+                  alt: "Kabiru Shaibu in a white cap and navy bomber jacket, smiling with a hand at his chin, seated at an outdoor table with a glass of red wine and a phone in front of a polished steel wall",
+                },
+                {
                   src: "/kabiru.webp",
                   alt: "Front-facing portrait of Kabiru Shaibu, bearded, wearing a black cap with a gold crown and skull emblem and a black hoodie, against a dark blue backdrop",
                 },
@@ -175,9 +183,13 @@ export function Hero() {
                   src: "/kabiru2.jpg",
                   alt: "Close-up of Kabiru Shaibu in black-framed glasses and a white shirt with a small blue pattern, in front of a colorful abstract painting",
                 },
+                {
+                  src: "/kabiru.webp",
+                  alt: "Front-facing portrait of Kabiru Shaibu, bearded, wearing a black cap with a gold crown and skull emblem and a black hoodie, against a dark blue backdrop",
+                },
               ]}
               size={214}
-              spread={52}
+              spread={60}
               radius={260}
               perspective={1150}
               blur={2.4}
