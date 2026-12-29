@@ -710,6 +710,16 @@ main[tabindex="-1"]:focus {
   color: var(--text-primary);
 }
 
+/* Phones: label on its own line, value beneath it at the full width (opt-in with
+   plain-list--stack-sm; the colour rows in Design stay side by side as their values
+   are a single short token). Same label styling and square bullet, only the
+   columns collapse. */
+@media (width < 40rem) {
+  .plain-list--stack-sm .plain-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .plain-swatch {
   display: inline-block;
   width: 14px;

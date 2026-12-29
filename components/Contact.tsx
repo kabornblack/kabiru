@@ -108,6 +108,7 @@ function Contact() {
                 <PlainList
                   variant="rows"
                   labelWidth="6rem"
+                  className="plain-list--stack-sm"
                   items={[
                     {
                       label: "Email",
