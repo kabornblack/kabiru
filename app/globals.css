@@ -66,6 +66,7 @@
   /* End of one section to the next section top hairline. Each section
      pads half of it above and below, so the band seam sits midway. */
   --section-gap: clamp(96px, 12vh, 168px);
+  --section-air: 1; /* homepage breathing room: tune this one (1.1 = 10% more) */
   --heading-rule-gap: clamp(20px, 2.4vh, 32px); /* rule ↔ title, both sides */
   --heading-content-gap: clamp(40px, 5vh, 64px); /* bottom rule → lead */
   /* Vertical centre of a .display-lede's first line (line-height 0.92);
@@ -99,10 +100,26 @@
 
 /* Landing page density. Scoped to its scroll container so /portfolio (its own
    <main>) keeps the roomier values above. The Hero sets its own spacing and
-   uses neither token. */
+   uses neither token.
+   --section-pad is each section's top and bottom padding; the gap under the
+   title follows it. It runs in a straight line from the -min value at 390px
+   wide to the -max value at 1440px, and holds beyond both. The two ends are
+   set separately (unitless px); --section-air (:root) scales both. */
 #page-scroll-container {
-  --section-gap: clamp(56px, 7vh, 96px);
-  --heading-content-gap: clamp(24px, 3vh, 40px);
+  --section-pad-min: 50; /* phones, 390px and narrower */
+  --section-pad-max: 92; /* desktop, 1440px and wider */
+  --section-pad: calc(
+    clamp(
+        var(--section-pad-min) * 1px,
+        var(--section-pad-min) * 1px +
+          (var(--section-pad-max) - var(--section-pad-min)) * (100vw - 390px) /
+          1050,
+        var(--section-pad-max) * 1px
+      ) *
+      var(--section-air)
+  );
+  --section-gap: calc(2 * var(--section-pad));
+  --heading-content-gap: calc(var(--section-pad) * 6 / 7);
 }
 
 /* Smaller wings below 640px. Unlayered (like the tokens above) so it wins;
@@ -1504,7 +1521,7 @@ main[tabindex="-1"]:focus {
 
   /* Section content, below the heading unit, on the same edges as its rules. */
   .section-body {
-    margin-top: var(--heading-content-gap);
+    padding-top: var(--heading-content-gap);
   }
 
   /* Section bands. The colour + texture + vignette is painted on ::before at
