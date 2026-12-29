@@ -95,7 +95,12 @@ export default function About() {
                 title="Profile"
                 className="code-window--tilted tilt [--tilt-y:-6deg] [--tilt-x:3deg]"
               >
-                <PlainList variant="rows" labelWidth="7.5rem" items={PROFILE} />
+                <PlainList
+                  variant="rows"
+                  labelWidth="7.5rem"
+                  className="plain-list--stack-sm"
+                  items={PROFILE}
+                />
               </CodeWindow>
             </motion.div>
 
