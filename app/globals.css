@@ -66,6 +66,7 @@
   /* End of one section to the next section top hairline. Each section
      pads half of it above and below, so the band seam sits midway. */
   --section-gap: clamp(96px, 12vh, 168px);
+  --section-air: 1; /* homepage breathing room: tune this one (1.1 = 10% more) */
   --heading-rule-gap: clamp(20px, 2.4vh, 32px); /* rule ↔ title, both sides */
   --heading-content-gap: clamp(40px, 5vh, 64px); /* bottom rule → lead */
   /* Vertical centre of a .display-lede's first line (line-height 0.92);
@@ -99,10 +100,29 @@
 
 /* Landing page density. Scoped to its scroll container so /portfolio (its own
    <main>) keeps the roomier values above. The Hero sets its own spacing and
-   uses neither token. */
+   uses neither token.
+   --section-pad is each section's top and bottom padding; the gap under the
+   title follows it. --section-step gives wider screens more than phones. Scale
+   everything with --section-air (:root). */
 #page-scroll-container {
-  --section-gap: clamp(56px, 7vh, 96px);
-  --heading-content-gap: clamp(24px, 3vh, 40px);
+  --section-step: 1.2;
+  --section-pad: calc(
+    clamp(28px, 3.5vh, 48px) * var(--section-step) * var(--section-air)
+  );
+  --section-gap: calc(2 * var(--section-pad));
+  --heading-content-gap: calc(var(--section-pad) * 6 / 7);
+}
+
+@media (min-width: 640px) {
+  #page-scroll-container {
+    --section-step: 1.3;
+  }
+}
+
+@media (min-width: 1024px) {
+  #page-scroll-container {
+    --section-step: 1.45;
+  }
 }
 
 /* Smaller wings below 640px. Unlayered (like the tokens above) so it wins;
@@ -1504,7 +1524,7 @@ main[tabindex="-1"]:focus {
 
   /* Section content, below the heading unit, on the same edges as its rules. */
   .section-body {
-    margin-top: var(--heading-content-gap);
+    padding-top: var(--heading-content-gap);
   }
 
   /* Section bands. The colour + texture + vignette is painted on ::before at
