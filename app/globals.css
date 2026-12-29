@@ -556,9 +556,8 @@ main[tabindex="-1"]:focus {
    and only the spotlight reveals it around the cursor. */
 .grid-bg {
   --grid-base-opacity: 1; /* static grid layer (touch, reduced motion) */
-  --spotlight-radius: 320px;
-  --spotlight-opacity: 32%; /* gold in the minor lines at the spotlight centre */
-  --spotlight-major-opacity: 55%; /* every-4th-cell lines, so they still stand out */
+  --spotlight-radius: 144; /* px, unitless: the outer edge of the pool */
+  --spotlight-peak: 36; /* % gold in the minor lines at the centre; majors get 1.7x */
   --spotlight-fade: 150ms;
   /* Transparent: the page colour comes from <body> and the section bands
      (painted below this layer), so the spotlight still shows over them. */
@@ -612,18 +611,27 @@ main[tabindex="-1"]:focus {
   );
 }
 
-/* Eased stops (roughly a cosine falloff) so the edge melts away with no ring. */
+/* A defined pool: full strength over the first third of the radius, then a
+   quick, eased fall that reaches nothing at 80%. */
 .grid-bg-spotlight {
-  --grid-minor: color-mix(in srgb, var(--gold) var(--spotlight-opacity), transparent);
-  --grid-major: color-mix(in srgb, var(--gold) var(--spotlight-major-opacity), transparent);
+  --grid-minor: color-mix(
+    in srgb,
+    var(--gold) calc(var(--spotlight-peak) * 1%),
+    transparent
+  );
+  --grid-major: color-mix(
+    in srgb,
+    var(--gold) calc(var(--spotlight-peak) * 1.7%),
+    transparent
+  );
   --spotlight-mask: radial-gradient(
-    var(--spotlight-radius) circle at var(--mx, -999px) var(--my, -999px),
+    calc(var(--spotlight-radius) * 1px) circle at var(--mx, -999px)
+      var(--my, -999px),
     var(--mask-solid) 0%,
-    color-mix(in srgb, var(--mask-solid) 86%, transparent) 20%,
-    color-mix(in srgb, var(--mask-solid) 60%, transparent) 40%,
-    color-mix(in srgb, var(--mask-solid) 32%, transparent) 60%,
-    color-mix(in srgb, var(--mask-solid) 10%, transparent) 80%,
-    transparent 100%
+    var(--mask-solid) 33%,
+    color-mix(in srgb, var(--mask-solid) 55%, transparent) 50%,
+    color-mix(in srgb, var(--mask-solid) 16%, transparent) 65%,
+    transparent 80%
   );
   display: none;
   opacity: 0;
